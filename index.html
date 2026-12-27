@@ -126,6 +126,10 @@
     <div class="card">
       <small>Minimòm 500 G · Frè 10% · Peman yo poko aktive</small>
       <select id="mode"><option>NatCash</option></select>
+      <input id="montan" type="number" inputmode="numeric" min="500" step="1" placeholder="Kantite kòb pou retire (G)">
+      <input id="rtel" type="tel" autocomplete="tel" placeholder="Nimewo NatCash">
+      <input id="rnom" autocomplete="name" maxlength="60" placeholder="Non sou NatCash la">
+      <p class="msg" id="net"></p>
       <button id="retire">Mande retrè</button>
       <p class="msg" id="msg"></p>
     </div>
@@ -307,7 +311,7 @@ function demarrer(auth, db){
       $("a-ret").innerHTML = q.empty ? "Poko gen demann." : "";
       q.docs.sort((a,b) => (b.data().date?.seconds||0) - (a.data().date?.seconds||0)).forEach(d => {
         const x = d.data();
-        const c = carte($("a-ret"), x.tel + " · voye " + x.net + " G (demann " + x.brut + " G) · " + x.statut);
+        const c = carte($("a-ret"), x.tel + " · " + (x.nom || "Inconnu") + " · voye " + x.net + " G (demann " + x.brut + " G) · " + x.statut);
         if (x.statut === "An atant") {
           bouton(c, "✅ Make kòm peye", () => regler(d.ref, "Peye"));
           bouton(c, "❌ Refize", () => regler(d.ref, "Refize"));
@@ -327,6 +331,7 @@ function demarrer(auth, db){
     $("reste").textContent = e.solde >= MIN ? "Ou ka retire!" : "Rete " + (MIN - e.solde) + " G pou retire";
     $("compte").textContent = (taches.length - faits().length) + " travay disponib";
     $("retire").disabled = e.solde < MIN;
+    if (!$("rtel").value) $("rtel").value = e.tel || "";
     $("taches").innerHTML = "";
     if (faits().length === taches.length) ajouter($("taches"), "Ou fini tout travay jodi a. Tounen demen.", "card");
     taches.forEach(([q, reps], i) => {
@@ -435,14 +440,22 @@ function demarrer(auth, db){
       .catch(x => alert("Erè: " + x.code));
     $("com").value = "";
   };
+  $("montan").oninput = () => {
+    const m = Number($("montan").value);
+    $("net").textContent = m >= MIN ? "W ap resevwa " + Math.floor(m*(1-FRAIS)) + " G (frè 10%)" : "";
+  };
   $("retire").onclick = () => {
     if (!e || e.solde < MIN) return;
-    if (!e.tel) return dire("msg","Mete nimewo NatCash ou nan Paramèt anvan.");
+    const m = Number($("montan").value), tel = v("rtel"), nom = v("rnom") || "Inconnu";
+    if (!Number.isInteger(m) || m < MIN) return dire("msg","Minimòm retrè a se " + MIN + " G.");
+    if (m > e.solde) return dire("msg","Ou gen " + e.solde + " G sèlman.");
+    if (tel.length < 8 || tel.length > 20) return dire("msg","Nimewo NatCash la pa bon.");
     $("retire").disabled = true;
-    const lot = db.batch();
-    lot.set(db.collection("retraits").doc(), {uid:auth.currentUser.uid, tel:e.tel, brut:e.solde, net:Math.floor(e.solde*(1-FRAIS)), statut:"An atant", date:firebase.firestore.FieldValue.serverTimestamp()});
-    lot.update(moi(), {solde:0});
-    lot.commit().then(() => dire("msg","Demann lan anrejistre ✅")).catch(x => { afficher(); echec("msg")(x); });
+    const lot = db.batch(), ref = db.collection("retraits").doc();
+    lot.set(ref, {uid:auth.currentUser.uid, tel, nom, brut:m, net:Math.floor(m*(1-FRAIS)), statut:"An atant", date:firebase.firestore.FieldValue.serverTimestamp()});
+    lot.update(moi(), {solde:e.solde - m, dr:ref.id});
+    lot.commit().then(() => { $("montan").value = ""; $("net").textContent = ""; dire("msg","Demann lan anrejistre ✅"); })
+      .catch(x => { afficher(); echec("msg")(x); });
   };
   $("verif").onclick = () => auth.currentUser.sendEmailVerification()
     .then(() => dire("vmsg","Gade imel ou, klike lyen an, dekonekte epi konekte ankò.")).catch(echec("vmsg"));
