@@ -118,13 +118,6 @@
     <h2>Jodi a</h2>
     <div class="card"><b id="compte"></b><br><small>Nouvo travay chak jou.</small>
       <button data-go="tasks">Wè travay yo</button></div>
-    <h2>Envite zanmi</h2>
-    <div class="card"><b>Kòd ou: <span id="kod"></span></b><br>
-      <small>Ou touche 5 G + 5% sou premye retrè chak moun ou envite, lè nou peye l. Apre sa, 5% sou chak lòt retrè li.</small>
-      <p class="msg" id="lyen" style="word-break:break-all"></p>
-      <button id="pataje">📤 Pataje lyen an</button>
-      <p class="msg" id="pmsg"></p>
-      <small>Ou deja touche: <b><span id="bonis">0</span> G</b></small></div>
   </section>
 
   <section id="tasks" class="page"><h2>Travay yo</h2><div id="taches"></div></section>
@@ -167,13 +160,25 @@
     </div>
     <details><summary>Règ yo</summary>Yon sèl kont pou chak moun. Pa triche. Minimòm retrè: 500 G. Frè: 10%. Retrè sou NatCash sèlman.</details>
     <details><summary>Konfidansyalite</summary>Non, prenon, imel, nimewo, solda ak demann retrè ou anrejistre nan Firebase (Google). Lòt manm yo wè prenon ou ak kòmantè ou. Ekip Ti Kòb la pa wè modpas ou.</details>
+    <button type="button" class="sec" data-go="help">💬 Èd ak kontak</button>
     <button id="v-admin" data-go="admin" hidden>🛠️ Paj admin</button>
     <button class="sec" id="verif" hidden>Verifye imel admin lan</button>
     <p class="msg" id="vmsg"></p>
     <button class="sec" id="sortir">Dekonekte</button>
   </section>
 
+  <section id="invite" class="page">
+    <h2>👥 Parennaj</h2>
+    <div class="card"><b>Kòd ou: <span id="kod"></span></b><br>
+      <small>Ou touche 5 G + 5% sou premye retrè chak moun ou envite, lè nou peye l. Apre sa, 5% sou chak lòt retrè li.</small>
+      <p class="msg" id="lyen" style="word-break:break-all"></p>
+      <button id="pataje">📤 Pataje lyen an</button>
+      <p class="msg" id="pmsg"></p>
+      <small>Ou deja touche: <b><span id="bonis">0</span> G</b></small></div>
+  </section>
+
   <section id="help" class="page">
+    <button type="button" class="lien" data-go="settings">← Tounen nan Paramèt</button>
     <h2>🤖 Asistan</h2>
     <div class="card">
       <small>Chwazi yon kesyon.</small>
@@ -208,7 +213,7 @@
     <button data-go="home">🏠<br>Akèy</button>
     <button data-go="tasks">✅<br>Travay</button>
     <button data-go="withdraw">💳<br>Retrè</button>
-    <button data-go="help">💬<br>Èd</button>
+    <button data-go="invite">👥<br>Parennaj</button>
     <button data-go="settings">⚙️<br>Paramèt</button>
   </div>
 </nav>
