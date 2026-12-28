@@ -98,6 +98,7 @@
       <label>Imel<input id="imel" type="email" autocomplete="email" placeholder="non@gmail.com"></label>
       <label>Modpas<input id="modpas" type="password" autocomplete="current-password" placeholder="8 karaktè omwen"></label>
       <label class="si">Nimewo NatCash<input id="tel" type="tel" autocomplete="tel" placeholder="+509"></label>
+      <label class="si">Kòd envitasyon (si w genyen)<input id="parrain" autocapitalize="characters" autocomplete="off" maxlength="8"></label>
       <button type="button" class="lien sk" id="bliye">Mwen bliye modpas mwen</button>
       <button class="si" id="entrer">Kreye kont</button>
       <button class="sk" id="konekte">Konekte</button>
@@ -117,6 +118,13 @@
     <h2>Jodi a</h2>
     <div class="card"><b id="compte"></b><br><small>Nouvo travay chak jou.</small>
       <button data-go="tasks">Wè travay yo</button></div>
+    <h2>Envite zanmi</h2>
+    <div class="card"><b>Kòd ou: <span id="kod"></span></b><br>
+      <small>Ou touche 5 G + 5% sou premye retrè chak moun ou envite, lè nou peye l. Apre sa, 5% sou chak lòt retrè li.</small>
+      <p class="msg" id="lyen" style="word-break:break-all"></p>
+      <button id="pataje">📤 Pataje lyen an</button>
+      <p class="msg" id="pmsg"></p>
+      <small>Ou deja touche: <b><span id="bonis">0</span> G</b></small></div>
   </section>
 
   <section id="tasks" class="page"><h2>Travay yo</h2><div id="taches"></div></section>
@@ -218,6 +226,11 @@ const taches = [
 ];
 const $ = id => document.getElementById(id);
 const jodi = new Date().toDateString();
+const kodDe = uid => uid.slice(0,8).toUpperCase();
+const netwaye = x => (x || "").toUpperCase().replace(/[^A-Z0-9]/g,"").slice(0,8);
+let envite = netwaye(new URLSearchParams(location.search).get("k"));
+try { if (envite) localStorage.setItem("tikob_k", envite); else envite = netwaye(localStorage.getItem("tikob_k")); } catch(x) {}
+$("parrain").value = envite;
 let e = null, stops = [], connecte = false;
 
 function aller(p){
@@ -295,16 +308,30 @@ function demarrer(auth, db){
       const d = (await t.get(ref)).data();
       if (d.statut !== "An atant") return;
       const uref = db.collection("users").doc(d.uid);
-      const user = statut === "Refize" ? await t.get(uref) : null;
+      const user = await t.get(uref);
+      let pref = null, par = null;
+      const kod = statut === "Peye" && user.exists ? user.data().parrain : "";
+      if (kod) {
+        const c = await t.get(db.collection("codes").doc(kod));
+        if (c.exists && c.data().uid !== d.uid) {
+          pref = db.collection("users").doc(c.data().uid);
+          par = await t.get(pref);
+        }
+      }
       t.update(ref, {statut});
-      if (user && user.exists) t.update(uref, {solde: user.data().solde + d.brut});
+      if (statut === "Refize" && user.exists) t.update(uref, {solde: user.data().solde + d.brut});
+      if (par && par.exists) {
+        const bonis = Math.floor(d.brut * 0.05) + (user.data().prim ? 0 : 5);
+        t.update(pref, {solde: par.data().solde + bonis, bonis: (par.data().bonis || 0) + bonis});
+        t.update(uref, {prim: true});
+      }
     }).catch(rate);
   }
   function ouvrirAdmin(){
     stops.push(db.collection("users").onSnapshot(q => {
       let total = 0; $("a-usr").innerHTML = "";
       q.forEach(d => { const x = d.data(); total += x.solde || 0;
-        carte($("a-usr"), x.prenon + " " + x.nom + " · " + x.imel + " · " + x.tel + " · " + x.solde + " G"); });
+        carte($("a-usr"), x.prenon + " " + x.nom + " · " + x.imel + " · " + x.tel + " · " + x.solde + " G" + (x.parrain ? " · envite pa " + x.parrain : "")); });
       $("a-stat").textContent = q.size + " itilizatè · " + total + " G nan solda yo";
     }, rate));
     stops.push(db.collection("retraits").onSnapshot(q => {
@@ -331,6 +358,10 @@ function demarrer(auth, db){
     $("reste").textContent = e.solde >= MIN ? "Ou ka retire!" : "Rete " + (MIN - e.solde) + " G pou retire";
     $("compte").textContent = (taches.length - faits().length) + " travay disponib";
     $("retire").disabled = e.solde < MIN;
+    const kod = kodDe(auth.currentUser.uid);
+    $("kod").textContent = kod;
+    $("lyen").textContent = location.origin + location.pathname + "?k=" + kod;
+    $("bonis").textContent = e.bonis || 0;
     if (!$("rtel").value) $("rtel").value = e.tel || "";
     $("taches").innerHTML = "";
     if (faits().length === taches.length) ajouter($("taches"), "Ou fini tout travay jodi a. Tounen demen.", "card");
@@ -368,13 +399,13 @@ function demarrer(auth, db){
         if (u.providerData.some(x => x.providerId === "google.com")) {
           const [prenon, ...reste] = (u.displayName || "Zanmi").split(" ");
           db.runTransaction(async t => {
-            if (!(await t.get(moi())).exists) t.set(moi(), {nom:reste.join(" "), prenon, imel:u.email, tel:"", solde:0, jou:jodi, fini:[]});
+            if (!(await t.get(moi())).exists) t.set(moi(), {nom:reste.join(" "), prenon, imel:u.email, tel:"", solde:0, jou:jodi, fini:[], parrain:netwaye($("parrain").value)});
           }).catch(echec("err"));
         }
         return;
       }
       e = d.data(); afficher();
-      if (premier) { premier = false; remplirProfil(); aller("home"); }
+      if (premier) { db.collection("codes").doc(kodDe(u.uid)).set({uid:u.uid}).catch(() => {}); premier = false; remplirProfil(); aller("home"); }
     }, echec("err")));
     stops.push(db.collection("comments").orderBy("date","desc").limit(30).onSnapshot(q => {
       $("liste").innerHTML = "";
@@ -392,7 +423,7 @@ function demarrer(auth, db){
     if (!v("imel") || !$("imel").checkValidity()) return dire("err","Imel la pa bon.");
     if ($("modpas").value.length < 8) return dire("err","Modpas la twò kout.");
     if (v("tel").length < 8) return dire("err","Nimewo a pa bon.");
-    const profil = {nom:v("nom"), prenon:v("prenon"), imel:v("imel"), tel:v("tel"), solde:0, jou:jodi, fini:[]};
+    const profil = {nom:v("nom"), prenon:v("prenon"), imel:v("imel"), tel:v("tel"), solde:0, jou:jodi, fini:[], parrain:netwaye(v("parrain"))};
     dire("err","Tann...");
     auth.createUserWithEmailAndPassword(profil.imel, $("modpas").value)
       .then(c => { $("modpas").value = ""; return db.collection("users").doc(c.user.uid).set(profil); })
@@ -456,6 +487,12 @@ function demarrer(auth, db){
     lot.update(moi(), {solde:e.solde - m, dr:ref.id});
     lot.commit().then(() => { $("montan").value = ""; $("net").textContent = ""; dire("msg","Demann lan anrejistre ✅"); })
       .catch(x => { afficher(); echec("msg")(x); });
+  };
+  $("pataje").onclick = () => {
+    const url = $("lyen").textContent, text = "Vin sou Ti Kòb avè m. Kòd mwen: " + $("kod").textContent;
+    if (navigator.share) return navigator.share({title:"Ti Kòb", text, url}).catch(() => {});
+    Promise.resolve().then(() => navigator.clipboard.writeText(text + " " + url))
+      .then(() => dire("pmsg","Lyen an kopye ✅")).catch(() => dire("pmsg","Peze lontan sou lyen an pou kopye l."));
   };
   $("verif").onclick = () => auth.currentUser.sendEmailVerification()
     .then(() => dire("vmsg","Gade imel ou, klike lyen an, dekonekte epi konekte ankò.")).catch(echec("vmsg"));
