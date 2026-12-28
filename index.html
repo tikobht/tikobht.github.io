@@ -116,7 +116,7 @@
       <small id="reste"></small>
     </div>
     <h2>Jodi a</h2>
-    <div class="card"><b id="compte"></b><br><small>Nouvo travay chak jou.</small>
+    <div class="card"><b id="compte"></b><br><small>Sondaj, jwèt ak lòt òf.</small>
       <button data-go="tasks">Wè travay yo</button></div>
   </section>
 
@@ -224,11 +224,8 @@
 <script>
 const GMAIL = "ralphcharles256@gmail.com", DON = "+509 3564 4680";
 const ADMIN = GMAIL;
-const MIN = 500, FRAIS = 0.10, GAIN = 5;
-const taches = [
-  ["Ki telefòn ou itilize?", ["Android","iPhone"]],
-  ["Ki sèvis ou itilize plis?", ["NatCash","Lòt"]]
-];
+const MIN = 500, FRAIS = 0.10;
+const MUR = "https://offerwall.gg/wall/788c891543732ba0b92eb841867cb89d?userId=";
 const $ = id => document.getElementById(id);
 const jodi = new Date().toDateString();
 const kodDe = uid => uid.slice(0,8).toUpperCase();
@@ -292,7 +289,6 @@ function demarrer(auth, db){
     };
     dire(id, m[x.code] || "Erè: " + (x.code || x.message));
   };
-  const faits = () => e && e.jou === jodi ? e.fini.filter(i => i < taches.length) : [];
   const ajouter = (parent, texte, cls) => {
     const p = document.createElement("p"); if (cls) p.className = cls;
     p.textContent = texte; parent.appendChild(p);
@@ -361,30 +357,23 @@ function demarrer(auth, db){
     $("bonjou").textContent = "Bonjou " + e.prenon;
     $("solde").textContent = e.solde;
     $("reste").textContent = e.solde >= MIN ? "Ou ka retire!" : "Rete " + (MIN - e.solde) + " G pou retire";
-    $("compte").textContent = (taches.length - faits().length) + " travay disponib";
     $("retire").disabled = e.solde < MIN;
     const kod = kodDe(auth.currentUser.uid);
     $("kod").textContent = kod;
     $("lyen").textContent = location.origin + location.pathname + "?k=" + kod;
     $("bonis").textContent = e.bonis || 0;
     if (!$("rtel").value) $("rtel").value = e.tel || "";
-    $("taches").innerHTML = "";
-    if (faits().length === taches.length) ajouter($("taches"), "Ou fini tout travay jodi a. Tounen demen.", "card");
-    taches.forEach(([q, reps], i) => {
-      if (faits().includes(i)) return;
-      const c = document.createElement("div"); c.className = "card";
-      const t = document.createElement("b"); t.textContent = q + " (+" + GAIN + " G)"; c.appendChild(t);
-      reps.forEach(rep => {
-        const b = document.createElement("button"); b.className = "sec"; b.textContent = rep;
-        b.onclick = () => {
-          c.querySelectorAll("button").forEach(x => x.disabled = true);
-          moi().update({solde: e.solde + GAIN, jou: jodi, fini: [...faits(), i], ["repons." + i]: rep})
-            .catch(x => { c.querySelectorAll("button").forEach(y => y.disabled = false); alert("Erè: " + x.code); });
-        };
-        c.appendChild(b);
-      });
-      $("taches").appendChild(c);
-    });
+    ouvrirMur();
+  }
+  function ouvrirMur(){
+    const u = auth.currentUser, patron = !!u && u.email === ADMIN && u.emailVerified;
+    $("compte").textContent = patron ? "Tès mur travay yo" : "Travay yo ap vini byento";
+    if (!patron) { $("taches").textContent = "Travay yo ap vini byento. Kont ou deja pare."; return; }
+    if ($("taches").querySelector("iframe")) return;
+    const url = MUR + encodeURIComponent(u.uid);
+    $("taches").innerHTML = '<div class="card"><b>Tès (se admin sèlman ki wè sa)</b><br><small>Goud yo poko ajoute otomatikman.</small><a target="_blank" rel="noopener"><button>Louvri mur a nan yon lòt paj</button></a></div><iframe title="Travay yo" style="width:100%;height:75vh;border:0;border-radius:16px"></iframe>';
+    $("taches").querySelector("a").href = url;
+    $("taches").querySelector("iframe").src = url;
   }
   function remplirProfil(){
     $("pnom").value = e.prenon; $("pfam").value = e.nom; $("pimel").value = e.imel; $("ptel").value = e.tel;
@@ -396,7 +385,7 @@ function demarrer(auth, db){
     $("v-admin").hidden = !(patron && u.emailVerified);
     $("verif").hidden = !(patron && !u.emailVerified);
     ["a-stat","a-ret","a-usr","a-com"].forEach(i => $(i).innerHTML = "");
-    if (!u) return aller("landing");
+    if (!u) { $("taches").innerHTML = ""; return aller("landing"); }
     if (patron && u.emailVerified) ouvrirAdmin();
     let premier = true;
     stops.push(moi().onSnapshot(d => {
