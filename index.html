@@ -74,7 +74,7 @@
       <small>Enskripsyon an gratis.</small>
     </div>
     <div class="card enstale"><b>📲 Mete Ti Kòb sou telefòn ou</b><br>
-      <a href="tikob.apk" download><button>Telechaje app la (Android)</button></a>
+      <a href="Tikob.apk" download><button>Telechaje app la (Android)</button></a>
       <small>iPhone: ouvri sit la nan Safari, peze Pataje, epi "Sur l'écran d'accueil".</small></div>
     <h2>Poukisa Ti Kòb?</h2>
     <div class="grid">
@@ -373,7 +373,7 @@ function demarrer(auth, db){
     if (!$("rtel").value) $("rtel").value = e.tel || "";
     ouvrirMur();
   }
-  const OUVRI = false; // mete true pou louvri travay yo pou tout moun
+  const OUVRI = true; // mete true pou louvri travay yo pou tout moun
   function ouvrirMur(){
     const u = auth.currentUser, patron = !!u && u.email === ADMIN && u.emailVerified;
     $("compte").textContent = OUVRI ? "Chwazi yon travay" : patron ? "Tès mur travay yo" : "Travay yo ap vini byento";
