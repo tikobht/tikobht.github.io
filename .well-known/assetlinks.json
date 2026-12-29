@@ -1,1 +1,9 @@
-assetlinks.json
+[{
+      "relation": ["delegate_permission/common.handle_all_urls"],
+      "target": {
+        "namespace": "android_app",
+        "package_name": "io.github.tikobht.twa",
+        "sha256_cert_fingerprints": ["CD:3C:33:6A:0F:D5:AF:C5:AD:54:D3:8E:F8:87:8B:3D:9B:F7:35:6A:27:87:D5:C5:37:1B:62:FB:A8:CD:10:AD"]
+      }
+    }]
+
