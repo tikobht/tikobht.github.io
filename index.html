@@ -433,6 +433,13 @@ function demarrer(auth, db){
       .then(c => { $("modpas").value = ""; return db.collection("users").doc(c.user.uid).set(profil); })
       .catch(echec("err"));
   };
+  // iPhone: fenèt Google la pa mache nan app ki sou ekran akèy la
+  if (window.navigator.standalone === true) {
+    const g = $("google"), sep = g.previousElementSibling;
+    if (sep) sep.style.display = "none";
+    g.style.display = "none";
+    g.insertAdjacentHTML("afterend", '<p style="text-align:center"><small>Sou iPhone, konekte ak imel ak modpas. Si w te kreye kont ou ak Google, peze "Mwen bliye modpas mwen" pou chwazi yon modpas.</small></p>');
+  }
   $("google").onclick = () => {
     if (!location.protocol.startsWith("http")) return dire("err","Google ap mache lè sit la sou entènèt. Pou kounye a, sèvi ak imel.");
     $("google").disabled = true; dire("err","Tann fenèt Google la...");
