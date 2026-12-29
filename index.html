@@ -57,10 +57,18 @@
   .auth.insc .sk,.auth:not(.insc) .si{display:none}
   #tasks.plen.on{position:fixed;top:0;left:0;right:0;max-width:460px;margin:auto;background:#0f1110;padding-top:env(safe-area-inset-top)}
   #tasks.plen h2{display:none}
-  #tasks.plen #taches{height:100%}
+  #tasks.plen #taches{flex:1;min-height:0;order:2}
   #tasks.plen iframe{display:block;width:100%;height:100%;border:0}
+  #taches .lis{height:100%;overflow-y:auto;background:#f6f7fb;color:#121a35;padding:14px 14px 24px}
+  #taches .of{display:flex;gap:12px;align-items:center;cursor:pointer}
+  #taches img{width:52px;height:52px;border-radius:12px;object-fit:cover;flex:none}
+  #taches .pri{color:var(--bleu);font-weight:800}
+  #taches .alet{color:#b00020;font-weight:700;margin-top:8px}
+  #taches .etap{border-top:1px solid #e2e5f0;padding:10px 0}
+  #taches .go{display:block;text-align:center;background:var(--rouge);color:#fff;font-weight:700;text-decoration:none;border-radius:12px;padding:14px;margin:4px 0 12px}
   #tasks:not(.plen) #ed-b,#tasks:not(.plen) #ed-p{display:none}
-  #ed-b{position:absolute;z-index:2;right:12px;top:calc(env(safe-area-inset-top) + 9px);width:142px;margin:0;padding:8px 0;height:42px;border-radius:99px;background:#e8c552;color:#111;font-size:13px}
+  #tasks.plen.on{display:flex;flex-direction:column}
+  #ed-b{flex:none;width:100%;margin:0;padding:9px;border-radius:0;background:#e8c552;color:#111;font-size:14px}
   #ed-p{position:absolute;z-index:3;inset:0;overflow-y:auto;background:#f6f7fb;color:#121a35;padding:calc(env(safe-area-inset-top) + 16px) 16px 24px}
   #ed-p[hidden]{display:none}
   #ed-p h2{display:block!important;margin:4px 0 12px}
@@ -144,7 +152,13 @@
         <p>3. Peze <b>Start</b>, epi fè egzakteman sa yo mande.</p>
         <p>4. Tann: lajan an ka pran tan anvan l antre.</p></div>
       <div class="card"><b>Mo ou pral wè souvan</b>
-        <p><b>Start</b>: kòmanse</p>
+        <p><b>Start / Start offer</b>: kòmanse travay la</p>
+        <p><b>What to do</b>: sa pou w fè</p>
+        <p><b>Reward steps</b>: etap ki peye yo</p>
+        <p><b>Buy</b>: achte (souvan nan jwèt la; pa peye ak vrè lajan)</p>
+        <p><b>Upgrade</b>: amelyore</p>
+        <p><b>Hire</b>: anboche</p>
+        <p><b>Level / lvl</b>: nivo</p>
         <p><b>Install</b>: telechaje app la</p>
         <p><b>Register / Sign up</b>: kreye yon kont</p>
         <p><b>Survey</b>: sondaj (reponn kesyon)</p>
@@ -410,12 +424,96 @@ function demarrer(auth, db){
     const u = auth.currentUser, patron = !!u && u.email === ADMIN && u.emailVerified;
     $("compte").textContent = OUVRI ? "Chwazi yon travay" : patron ? "Tès mur travay yo" : "Travay yo ap vini byento";
     if (!u || (!OUVRI && !patron)) { $("tasks").classList.remove("plen"); $("taches").textContent = "Travay yo ap vini byento. Kont ou deja pare."; return; }
-    if ($("taches").querySelector("iframe")) return;
-    const url = MUR + encodeURIComponent(u.uid);
-    $("taches").innerHTML = '<iframe title="Travay yo"></iframe>';
-    $("taches").querySelector("iframe").src = url;
+    if ($("taches").dataset.u === u.uid && $("taches").firstChild) return;
+    $("taches").dataset.u = u.uid;
     $("tasks").classList.add("plen");
     $("tasks").style.bottom = $("tabs").offsetHeight + "px";
+    lisTravay();
+  }
+
+  const OFFRES = "https://tikob-serveur.netlify.app/.netlify/functions/offres";
+  const DEPANS = /deposit|purchase|buy (a )?(pack|bundle)|subscri|credit card|trial|payment|\$\s?\d/i;
+  // Se sèlman fraz ki matche nèt yo tradui; tout lòt rete an anglè.
+  const FRAZ = [
+    [/^complete all steps listed\. earn rewards along the way$/i, "Fè tout etap yo. Ou touche pandan w ap avanse"],
+    [/^reach (?:level|lvl) (\d+)$/i, "Rive nivo $1"],
+    [/^complete level (\d+)$/i, "Fini nivo $1"],
+    [/^install and open(?: the)?(?: app| game)?$/i, "Telechaje l epi louvri l"],
+    [/^install(?: the)? (?:app|game)$/i, "Telechaje app la"],
+    [/^(?:register|sign up)$/i, "Kreye yon kont"],
+    [/^complete (?:the |your )?registration$/i, "Fini enskripsyon an"],
+    [/^complete (?:the |a )?survey$/i, "Reponn sondaj la"],
+    [/^buy an? ([\w' -]+?) business$/i, "Achte biznis “$1” (nan jwèt la)"],
+    [/^make "([^"]+)" upgrade$/i, "Fè amelyorasyon “$1”"],
+    [/^hire ([\w' -]+?) manager$/i, "Anboche manadjè $1"]
+  ];
+  function tradui(t){
+    const x = (t || "").trim().replace(/[.!]$/, "");
+    const f = FRAZ.find(f => f[0].test(x));
+    return f ? x.replace(f[0], f[1]) : "";
+  }
+  function el(parent, tag, texte, cls){
+    const n = document.createElement(tag); if (cls) n.className = cls;
+    if (texte) n.textContent = texte; parent.appendChild(n); return n;
+  }
+  const https = x => typeof x === "string" && x.startsWith("https://");
+  function sevi(d){ return (d.categories || []).join(" ").toLowerCase().includes("survey") ? "Sondaj" : d.type === "multistep" ? "Plizyè etap" : "Yon sèl etap"; }
+  function pri(o){ return (o.rewardUpTo ? "jiska " : "") + (o.rewardIsVariable && !o.reward ? "montan an chanje" : Math.floor(o.reward) + " G"); }
+  async function mande(q){
+    const r = await fetch(OFFRES + q, {headers:{Authorization:"Bearer " + await auth.currentUser.getIdToken()}});
+    if (!r.ok) throw new Error(r.status);
+    return r.json();
+  }
+  function murOriginal(){
+    $("taches").innerHTML = '<iframe title="Travay yo"></iframe>';
+    $("taches").querySelector("iframe").src = MUR + encodeURIComponent(auth.currentUser.uid);
+  }
+  function image(parent, url){ if (https(url)) { const i = el(parent, "img"); i.alt = ""; i.src = url; } }
+  async function lisTravay(){
+    $("taches").innerHTML = '<div class="lis"><p class="msg">Ap chèche travay yo...</p></div>';
+    const lis = $("taches").firstChild;
+    try {
+      const data = await mande("");
+      if (!data.offers.length) throw new Error("vid");
+      lis.textContent = "";
+      data.offers.forEach(o => {
+        const c = el(lis, "div", "", "card of"); image(c, o.image);
+        const t = el(c, "div"); el(t, "b", o.name); el(t, "div", sevi(o));
+        el(t, "div", pri(o), "pri");
+        if (DEPANS.test(o.requirements + " " + o.description)) el(t, "div", "⚠️ Ka mande depanse lajan", "alet");
+        c.onclick = () => detay(o, lis);
+      });
+      const b = el(lis, "button", "Wè paj orijinal la (anglè)", "sec"); b.onclick = murOriginal;
+    } catch(x) { if (lis.isConnected) murOriginal(); }
+  }
+  async function detay(o, lis){
+    lis.hidden = true;
+    const d = el($("taches"), "div", "", "lis");
+    const retounen = () => { d.remove(); lis.hidden = false; };
+    el(d, "button", "← Tounen", "sec").onclick = retounen;
+    const tet = el(d, "div", "", "card of"); image(tet, o.image);
+    const t = el(tet, "div"); el(t, "b", o.name); el(t, "div", pri(o), "pri");
+    let goals = [];
+    try { goals = (await mande("?id=" + encodeURIComponent(o.id))).offer.goals || []; }
+    catch(x) { el(d, "p", "Nou pa ka chaje detay yo. Eseye ankò.", "msg"); return; }
+    const tout = [o.requirements, o.description, ...goals.map(g => g.description)].join(" ");
+    if (DEPANS.test(tout)) el(d, "div", "⚠️ Atansyon: travay sa a ka mande w depanse vrè lajan. Li byen anvan w kòmanse.", "card alet");
+    if (https(o.clickUrl)) { const a = el(d, "a", "Kòmanse travay la", "go"); a.href = o.clickUrl; a.target = "_blank"; a.rel = "noopener"; }
+    const c = el(d, "div", "", "card"); el(c, "b", "Sa pou w fè");
+    [...new Set([o.requirements, o.description].filter(Boolean))].forEach(x => {
+      const k = tradui(x); if (k) el(c, "p", k);
+      el(c, "p", "").appendChild(document.createElement("small")).textContent = x;
+    });
+    if (goals.length) {
+      const g = el(d, "div", "", "card"); el(g, "b", "Etap ki peye yo");
+      goals.forEach((x, i) => {
+        const e = el(g, "div", "", "etap"), k = tradui(x.description);
+        el(e, "div", (i + 1) + ". " + (k || x.description) + (x.optional ? " (pa obligatwa)" : ""));
+        if (k) el(e, "small", x.description);
+        el(e, "div", Math.floor(x.reward) + " G", "pri");
+      });
+    }
+    el(d, "p", "Sa ki ekri an anglè a se li ki konte. Bouton “Èd an kreyòl” a eksplike mo yo.", "msg");
   }
   function remplirProfil(){
     $("pnom").value = e.prenon; $("pfam").value = e.nom; $("pimel").value = e.imel; $("ptel").value = e.tel;
