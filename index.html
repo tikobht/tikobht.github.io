@@ -86,7 +86,7 @@
     <h2>Kijan sa mache</h2>
     <div class="card"><b>1. Enskri</b><br><small>Mete non, prenon, imel, modpas ak nimewo ou.</small></div>
     <div class="card"><b>2. Fè travay yo</b><br><small>Kèk ti travay chak jou.</small></div>
-    <div class="card"><b>3. Retire</b><br><small>Lè ou rive 500 G, mande retrè a.</small></div>
+    <div class="card"><b>3. Retire</b><br><small>Lè ou rive 300 G, mande retrè a.</small></div>
     <h2>Kesyon moun poze</h2>
     <details><summary>Konbyen mwen ka fè?</summary>Se ti kòb, se pa yon salè. Sa depann de kantite travay ki disponib.</details>
     <details><summary>Konbyen retrè a koute?</summary>10% sou chak retrè.</details>
@@ -133,9 +133,9 @@
   <section id="withdraw" class="page">
     <h2>Retrè</h2>
     <div class="card">
-      <small>Minimòm 500 G · Frè 10% · Peman yo poko aktive</small>
+      <small>Minimòm 300 G · Frè 10% · Peman yo poko aktive</small>
       <select id="mode"><option>NatCash</option></select>
-      <input id="montan" type="number" inputmode="numeric" min="500" step="1" placeholder="Kantite kòb pou retire (G)">
+      <input id="montan" type="number" inputmode="numeric" min="300" step="1" placeholder="Kantite kòb pou retire (G)">
       <input id="rtel" type="tel" autocomplete="tel" placeholder="Nimewo NatCash">
       <input id="rnom" autocomplete="name" maxlength="60" placeholder="Non sou NatCash la">
       <p class="msg" id="net"></p>
@@ -166,7 +166,7 @@
       <button id="chanje">Chanje modpas</button>
       <p class="msg" id="mpmsg"></p>
     </div>
-    <details><summary>Règ yo</summary>Yon sèl kont pou chak moun. Pa triche. Minimòm retrè: 500 G. Frè: 10%. Retrè sou NatCash sèlman.</details>
+    <details><summary>Règ yo</summary>Yon sèl kont pou chak moun. Pa triche. Minimòm retrè: 300 G. Frè: 10%. Retrè sou NatCash sèlman.</details>
     <details><summary>Konfidansyalite</summary>Non, prenon, imel, nimewo, solda ak demann retrè ou anrejistre nan Firebase (Google). Lòt manm yo wè prenon ou ak kòmantè ou. Ekip Ti Kòb la pa wè modpas ou.</details>
     <button type="button" class="sec" data-go="help">💬 Èd ak kontak</button>
     <button id="v-admin" data-go="admin" hidden>🛠️ Paj admin</button>
@@ -191,7 +191,7 @@
     <div class="card">
       <small>Chwazi yon kesyon.</small>
       <button class="sec" data-rep="Fè travay yo, ou ranmase pwen an goud.">Kijan pou m touche?</button>
-      <button class="sec" data-rep="Lè ou gen 500 G. Frè a se 10%.">Kilè m ka retire?</button>
+      <button class="sec" data-rep="Lè ou gen 300 G. Frè a se 10%.">Kilè m ka retire?</button>
       <button class="sec" data-rep="Ekri nou pa imel, anba paj sa a.">Mwen gen yon pwoblèm</button>
       <p class="msg" id="rep"></p>
     </div>
@@ -232,7 +232,7 @@
 <script>
 const GMAIL = "ralphcharles256@gmail.com", DON = "+509 3564 4680";
 const ADMIN = GMAIL;
-const MIN = 500, FRAIS = 0.10;
+const MIN = 300, FRAIS = 0.10;
 const MUR = "https://offerwall.gg/wall/788c891543732ba0b92eb841867cb89d?userId=";
 const $ = id => document.getElementById(id);
 const jodi = new Date().toDateString();
