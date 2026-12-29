@@ -365,13 +365,14 @@ function demarrer(auth, db){
     if (!$("rtel").value) $("rtel").value = e.tel || "";
     ouvrirMur();
   }
+  const OUVRI = false; // mete true pou louvri travay yo pou tout moun
   function ouvrirMur(){
     const u = auth.currentUser, patron = !!u && u.email === ADMIN && u.emailVerified;
-    $("compte").textContent = patron ? "Tès mur travay yo" : "Travay yo ap vini byento";
-    if (!patron) { $("taches").textContent = "Travay yo ap vini byento. Kont ou deja pare."; return; }
+    $("compte").textContent = OUVRI ? "Chwazi yon travay" : patron ? "Tès mur travay yo" : "Travay yo ap vini byento";
+    if (!u || (!OUVRI && !patron)) { $("taches").textContent = "Travay yo ap vini byento. Kont ou deja pare."; return; }
     if ($("taches").querySelector("iframe")) return;
     const url = MUR + encodeURIComponent(u.uid);
-    $("taches").innerHTML = '<div class="card"><b>Tès (se admin sèlman ki wè sa)</b><br><small>Goud yo poko ajoute otomatikman.</small><a target="_blank" rel="noopener"><button>Louvri mur a nan yon lòt paj</button></a></div><iframe title="Travay yo" style="width:100%;height:75vh;border:0;border-radius:16px"></iframe>';
+    $("taches").innerHTML = '<div class="card"><b>Travay yo</b><br><small>Goud yo ajoute lè konpayi a konfime travay la.</small><a target="_blank" rel="noopener"><button>Louvri mur a nan yon lòt paj</button></a></div><iframe title="Travay yo" style="width:100%;height:75vh;border:0;border-radius:16px"></iframe>';
     $("taches").querySelector("a").href = url;
     $("taches").querySelector("iframe").src = url;
   }
