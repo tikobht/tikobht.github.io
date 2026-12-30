@@ -461,6 +461,8 @@ function demarrer(auth, db){
   const https = x => typeof x === "string" && x.startsWith("https://");
   function sevi(d){ return (d.categories || []).join(" ").toLowerCase().includes("survey") ? "Sondaj" : d.type === "multistep" ? "Plizyè etap" : "Yon sèl etap"; }
   function pri(o){ return (o.rewardUpTo ? "jiska " : "") + (o.rewardIsVariable && !o.reward ? "montan an chanje" : Math.floor(o.reward) + " G"); }
+  const ETA = {pending:"⏳ Ap verifye", credited:"✅ Peye", rejected:"❌ Refize", reversed:"↩️ Anile"};
+  const pouOf = (fet, o) => (fet || []).filter(c => String(c.offerId) === String(o.id) || String(c.offerId) === String(o.externalId));
   async function mande(q){
     const r = await fetch(OFFRES + q, {headers:{Authorization:"Bearer " + await auth.currentUser.getIdToken()}});
     if (!r.ok) throw new Error(r.status);
@@ -476,12 +478,19 @@ function demarrer(auth, db){
     const lis = $("taches").firstChild;
     try {
       const data = await mande("");
-      if (!data.offers.length) throw new Error("vid");
+      const fet = data.fet || [];
+      if (!data.offers.length && !fet.length) throw new Error("vid");
       lis.textContent = "";
+      if (fet.length) {
+        const k = el(lis, "details"); el(k, "summary", "📋 Sa w gentan fè (" + fet.length + ")");
+        fet.forEach(c => { const r = el(k, "div", "", "etap"); el(r, "div", c.offerName); el(r, "small", (ETA[c.status] || c.status) + " · " + Math.floor(c.currencyAmount) + " G"); });
+      }
       data.offers.forEach(o => {
         const c = el(lis, "div", "", "card of"); image(c, o.image);
         const t = el(c, "div"); el(t, "b", o.name); el(t, "div", sevi(o));
         el(t, "div", pri(o), "pri");
+        const n = pouOf(fet, o).filter(c => c.status === "credited").length;
+        if (n) el(t, "div", "✅ Ou fè " + n + " etap");
         if (DEPANS.test(o.requirements + " " + o.description)) el(t, "div", "⚠️ Ka mande depanse lajan", "alet");
         c.onclick = () => detay(o, lis);
       });
@@ -495,8 +504,8 @@ function demarrer(auth, db){
     el(d, "button", "← Tounen", "sec").onclick = retounen;
     const tet = el(d, "div", "", "card of"); image(tet, o.image);
     const t = el(tet, "div"); el(t, "b", o.name); el(t, "div", pri(o), "pri");
-    let goals = [];
-    try { goals = (await mande("?id=" + encodeURIComponent(o.id))).offer.goals || []; }
+    let goals = [], fet = [];
+    try { const r = await mande("?id=" + encodeURIComponent(o.id)); goals = r.offer.goals || []; fet = pouOf(r.fet, o); }
     catch(x) { el(d, "p", "Nou pa ka chaje detay yo. Eseye ankò.", "msg"); return; }
     const tout = [o.requirements, o.description, ...goals.map(g => g.description)].join(" ");
     if (DEPANS.test(tout)) el(d, "div", "⚠️ Atansyon: travay sa a ka mande w depanse vrè lajan. Li byen anvan w kòmanse.", "card alet");
@@ -508,13 +517,18 @@ function demarrer(auth, db){
       const k = tradui(x); if (k) el(c, "p", k);
       el(c, "p", "").appendChild(document.createElement("small")).textContent = x;
     });
+    if (fet.length) {
+        const fini = goals.filter(x => fet.some(c => c.goalId === x.goalId && c.status === "credited")).length;
+        el(d, "div", goals.length ? "📊 Ou fè " + fini + " sou " + goals.length + " etap" : (ETA[fet[0].status] || fet[0].status), "card pri");
+    }
     if (goals.length) {
       const g = el(d, "div", "", "card"); el(g, "b", "Etap ki peye yo");
       goals.forEach((x, i) => {
         const e = el(g, "div", "", "etap"), k = tradui(x.description);
         el(e, "div", (i + 1) + ". " + (k || x.description) + (x.optional ? " (pa obligatwa)" : ""));
         if (k) el(e, "small", x.description);
-        el(e, "div", Math.floor(x.reward) + " G", "pri");
+        const c = fet.find(c => c.goalId === x.goalId);
+        el(e, "div", Math.floor(x.reward) + " G" + (c ? " · " + (ETA[c.status] || c.status) : ""), "pri");
       });
     }
     el(d, "p", "Sa ki ekri an anglè a se li ki konte. Tradiksyon Google la se yon èd, li ka fè erè.", "msg");
