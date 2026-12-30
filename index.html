@@ -75,10 +75,6 @@
   #ed-p[hidden]{display:none}
   #ed-p h2{display:block!important;margin:4px 0 12px}
   #ed-p p{margin-top:8px}
-  #sondaj.on{display:flex;flex-direction:column;position:fixed;top:0;left:0;right:0;max-width:460px;margin:auto;padding-top:env(safe-area-inset-top);background:#f6f7fb}
-  #sond{flex:1;min-height:0;overflow-y:auto}
-  #sond iframe{display:block;width:100%;height:100%;border:0}
-  #sond .card{margin:16px}
   @media (display-mode: standalone){.enstale{display:none}}
 </style>
 </head>
@@ -89,7 +85,7 @@
   <section id="landing" class="page on">
     <div class="hero">
       <h1>Ti tan ou gen valè.</h1>
-      <p>Reponn kesyon ak sondaj sou telefòn ou, epi ranmase pwen an goud.</p>
+      <p>Reponn kesyon ak sondaj sou telefòn ou, epi ranmase rekonpans an dola.</p>
       <button data-go="login">Kreye kont mwen</button>
       <small>Enskripsyon an gratis.</small>
     </div>
@@ -106,12 +102,12 @@
     <h2>Kijan sa mache</h2>
     <div class="card"><b>1. Enskri</b><br><small>Mete non, prenon, imel, modpas ak nimewo ou.</small></div>
     <div class="card"><b>2. Fè travay yo</b><br><small>Kèk ti travay chak jou.</small></div>
-    <div class="card"><b>3. Retire</b><br><small>Lè ou rive 300 G, mande retrè a.</small></div>
+    <div class="card"><b>3. Retire</b><br><small>Lè ou rive $2.50, mande retrè a. Peman an fèt an goud sou NatCash ($1 = 130 G).</small></div>
     <h2>Kesyon moun poze</h2>
     <details><summary>Konbyen mwen ka fè?</summary>Se ti kòb, se pa yon salè. Sa depann de kantite travay ki disponib.</details>
     <details><summary>Konbyen retrè a koute?</summary>10% sou chak retrè.</details>
     <details><summary>Èske mwen dwe peye pou antre?</summary>Non. Pa janm voye lajan pou jwenn travay.</details>
-    <footer><small>© 2026 Ti Kòb · Fèt an Ayiti</small><br><button type="button" class="sec" data-go="terms">Kondisyon ak konfidansyalite</button></footer>
+    <footer><small>© 2026 Ti Kòb · Fèt an Ayiti</small></footer>
   </section>
 
   <section id="login" class="page">
@@ -127,8 +123,6 @@
       <label>Modpas<input id="modpas" type="password" autocomplete="current-password" placeholder="8 karaktè omwen"></label>
       <label class="si">Nimewo NatCash<input id="tel" type="tel" autocomplete="tel" placeholder="+509"></label>
       <label class="si">Kòd envitasyon (si w genyen)<input id="parrain" autocapitalize="characters" autocomplete="off" maxlength="8"></label>
-      <label style="display:flex;gap:8px;align-items:flex-start;font-weight:400"><input id="dako" type="checkbox" style="width:auto;margin-top:3px"><span>Mwen li epi mwen aksepte kondisyon itilizasyon ak règ konfidansyalite a.</span></label>
-      <button type="button" class="lien" data-go="terms">Li kondisyon yo</button>
       <button type="button" class="lien sk" id="bliye">Mwen bliye modpas mwen</button>
       <button class="si" id="entrer">Kreye kont</button>
       <button class="sk" id="konekte">Konekte</button>
@@ -139,28 +133,10 @@
     </div>
   </section>
 
-  <section id="terms" class="page">
-    <button type="button" class="lien" id="t-back">← Tounen</button>
-    <h2>Kondisyon itilizasyon</h2>
-    <div class="card">
-      <p>• Yon sèl kont pou chak moun. Pa sèvi ak VPN, robo, ni fo enfòmasyon.</p>
-      <p>• Kantite travay ak sondaj yo pa garanti. Se pa yon salè.</p>
-      <p>• Yon konpayi ka refize oswa anile yon rekonpans. Si gen fwod, nou ka fèmen kont lan.</p>
-      <p>• Minimòm retrè: 300 G. Frè: 10%. Retrè sou NatCash sèlman.</p>
-    </div>
-    <h2>Règ konfidansyalite</h2>
-    <div class="card">
-      <p>• Nou anrejistre non, prenon, imel, nimewo, solda ak demann retrè ou nan Firebase (Google).</p>
-      <p>• Konpayi travay ak sondaj yo resevwa yon nimewo idantifikasyon pou kont ou. Yo ka kolekte enfòmasyon sou telefòn ou ak koneksyon ou dapre pwòp règ yo.</p>
-      <p>• Lòt manm yo wè prenon ou ak kòmantè ou.</p>
-      <p>• Pou mande efase kont ou oswa done ou, ekri: <span class="kontak"></span></p>
-    </div>
-  </section>
-
   <section id="home" class="page">
     <div class="hero">
       <small id="bonjou"></small>
-      <div class="solde"><span id="solde">0</span> G</div>
+      <div class="solde"><span id="solde">$0.00</span></div>
       <small id="reste"></small>
     </div>
     <h2>Jodi a</h2>
@@ -202,14 +178,12 @@
       <button type="button" onclick="document.getElementById('ed-p').hidden=true">Tounen nan travay yo</button>
     </div></section>
 
-  <section id="sondaj" class="page"><div id="sond"></div></section>
-
   <section id="withdraw" class="page">
     <h2>Retrè</h2>
     <div class="card">
-      <small>Minimòm 300 G · Frè 10% · Peman yo poko aktive</small>
+      <small>Minimòm $2.50 · Frè 10% · $1 = 130 G · Peman yo poko aktive</small>
       <select id="mode"><option>NatCash</option></select>
-      <input id="montan" type="number" inputmode="numeric" min="300" step="1" placeholder="Kantite kòb pou retire (G)">
+      <input id="montan" type="number" inputmode="decimal" min="2.50" step="0.01" placeholder="Kantite kòb pou retire ($)">
       <input id="rtel" type="tel" autocomplete="tel" placeholder="Nimewo NatCash">
       <input id="rnom" autocomplete="name" maxlength="60" placeholder="Non sou NatCash la">
       <p class="msg" id="net"></p>
@@ -240,9 +214,8 @@
       <button id="chanje">Chanje modpas</button>
       <p class="msg" id="mpmsg"></p>
     </div>
-    <details><summary>Règ yo</summary>Yon sèl kont pou chak moun. Pa triche. Minimòm retrè: 300 G. Frè: 10%. Retrè sou NatCash sèlman.</details>
+    <details><summary>Règ yo</summary>Yon sèl kont pou chak moun. Pa triche. Minimòm retrè: $2.50. Frè: 10%. $1 = 130 G. Retrè sou NatCash sèlman.</details>
     <details><summary>Konfidansyalite</summary>Non, prenon, imel, nimewo, solda ak demann retrè ou anrejistre nan Firebase (Google). Lòt manm yo wè prenon ou ak kòmantè ou. Ekip Ti Kòb la pa wè modpas ou.</details>
-    <button type="button" class="sec" data-go="terms">📄 Kondisyon ak konfidansyalite</button>
     <button type="button" class="sec" data-go="help">💬 Èd ak kontak</button>
     <button id="v-admin" data-go="admin" hidden>🛠️ Paj admin</button>
     <button class="sec" id="verif" hidden>Verifye imel admin lan</button>
@@ -253,11 +226,11 @@
   <section id="invite" class="page">
     <h2>👥 Parennaj</h2>
     <div class="card"><b>Kòd ou: <span id="kod"></span></b><br>
-      <small>Ou touche 5 G + 5% sou premye retrè chak moun ou envite, lè nou peye l. Apre sa, 5% sou chak lòt retrè li.</small>
+      <small>Ou touche $0.03 + 5% sou premye retrè chak moun ou envite, lè nou peye l. Apre sa, 5% sou chak lòt retrè li.</small>
       <p class="msg" id="lyen" style="word-break:break-all"></p>
       <button id="pataje">📤 Pataje lyen an</button>
       <p class="msg" id="pmsg"></p>
-      <small>Ou deja touche: <b><span id="bonis">0</span> G</b></small></div>
+      <small>Ou deja touche: <b><span id="bonis">$0.00</span></b></small></div>
   </section>
 
   <section id="help" class="page">
@@ -265,8 +238,8 @@
     <h2>🤖 Asistan</h2>
     <div class="card">
       <small>Chwazi yon kesyon.</small>
-      <button class="sec" data-rep="Fè travay yo, ou ranmase pwen an goud.">Kijan pou m touche?</button>
-      <button class="sec" data-rep="Lè ou gen 300 G. Frè a se 10%.">Kilè m ka retire?</button>
+      <button class="sec" data-rep="Fè travay yo, ou ranmase rekonpans an dola.">Kijan pou m touche?</button>
+      <button class="sec" data-rep="Lè ou gen $2.50. Frè a se 10%.">Kilè m ka retire?</button>
       <button class="sec" data-rep="Ekri nou pa imel, anba paj sa a.">Mwen gen yon pwoblèm</button>
       <p class="msg" id="rep"></p>
     </div>
@@ -292,10 +265,9 @@
 </main>
 
 <nav id="tabs">
-  <div class="grid" style="grid-template-columns:repeat(6,1fr);max-width:460px;margin:auto;gap:0">
+  <div class="grid" style="grid-template-columns:repeat(5,1fr);max-width:460px;margin:auto;gap:0">
     <button data-go="home">🏠<br>Akèy</button>
     <button data-go="tasks">✅<br>Travay</button>
-    <button data-go="sondaj">📝<br>Sondaj</button>
     <button data-go="withdraw">💳<br>Retrè</button>
     <button data-go="invite">👥<br>Parennaj</button>
     <button data-go="settings">⚙️<br>Paramèt</button>
@@ -304,17 +276,14 @@
 
 <script src="https://cdn.jsdelivr.net/npm/firebase@10.12.2/firebase-app-compat.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/firebase@10.12.2/firebase-auth-compat.js"></script>
-<script src="https://cdn.jsdelivr.net/npm/firebase@10.12.2/firebase-app-check-compat.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/firebase@10.12.2/firebase-firestore-compat.js"></script>
 <script>
 const GMAIL = "ralphcharles256@gmail.com", DON = "+509 3564 4680";
 const ADMIN = GMAIL;
-const MIN = 300, FRAIS = 0.10;
+const TAUX = 130; // 1 USD = 130 G
+const MIN = 325, FRAIS = 0.10; // an goud (325 G = $2.50)
+const dola = g => "$" + (Math.floor((g || 0) * 100 / TAUX) / 100).toFixed(2);
 const MUR = "https://offerwall.gg/wall/788c891543732ba0b92eb841867cb89d?userId=";
-// Mete lyen dezyèm konpayi a isit la. Ranplase kote ID itilizatè a ale ak {uid}
-const MUR2 = "";
-// Kle sit reCAPTCHA v3 (piblik). Kite l vid toutotan ou poko genyen l.
-const CAPTCHA = "";
 const $ = id => document.getElementById(id);
 const jodi = new Date().toDateString();
 const kodDe = uid => uid.slice(0,8).toUpperCase();
@@ -330,17 +299,6 @@ function aller(p){
   document.querySelectorAll("#tabs button").forEach(b => b.classList.toggle("on", b.dataset.go === p));
   ["msg","ok","err","mpmsg"].forEach(i => $(i).textContent = "");
   scrollTo(0,0);
-  if (p === "sondaj") ouvrirSondaj();
-}
-function ouvrirSondaj(){
-  const u = firebase.auth().currentUser, z = $("sond");
-  if (!u) return;
-  $("sondaj").style.bottom = $("tabs").offsetHeight + "px";
-  if (z.dataset.u === u.uid) return;
-  z.dataset.u = u.uid;
-  if (!MUR2) { z.innerHTML = '<div class="card">Sondaj yo ap vini byento.</div>'; return; }
-  z.innerHTML = '<iframe title="Sondaj"></iframe>';
-  z.firstChild.src = MUR2.replace("{uid}", encodeURIComponent(u.uid));
 }
 document.querySelectorAll("[data-go]").forEach(b => b.onclick = () => aller(b.dataset.go));
 function mode(ins){
@@ -355,8 +313,6 @@ $("t-ins").onclick = () => mode(true);
 $("t-kon").onclick = () => mode(false);
 document.querySelectorAll("[data-rep]").forEach(b => b.onclick = () => { $("rep").textContent = b.dataset.rep; });
 $("don").textContent = "NatCash: " + DON;
-document.querySelector(".kontak").textContent = GMAIL;
-$("t-back").onclick = () => aller(connecte ? "settings" : "login");
 $("mail").href = "mailto:" + GMAIL + "?subject=Ti%20K%C3%B2b";
 
 if (!window.firebase || !firebase.firestore) {
@@ -370,7 +326,6 @@ if (!window.firebase || !firebase.firestore) {
     messagingSenderId: "102296756182",
     appId: "1:102296756182:web:083152667d945d2194ce77"
   });
-  if (CAPTCHA && firebase.appCheck) firebase.appCheck().activate(CAPTCHA, true);
   demarrer(firebase.auth(), firebase.firestore());
 }
 
@@ -435,14 +390,14 @@ function demarrer(auth, db){
     stops.push(db.collection("users").onSnapshot(q => {
       let total = 0; $("a-usr").innerHTML = "";
       q.forEach(d => { const x = d.data(); total += x.solde || 0;
-        carte($("a-usr"), x.prenon + " " + x.nom + " · " + x.imel + " · " + x.tel + " · " + x.solde + " G" + (x.parrain ? " · envite pa " + x.parrain : "")); });
-      $("a-stat").textContent = q.size + " itilizatè · " + total + " G nan solda yo";
+        carte($("a-usr"), x.prenon + " " + x.nom + " · " + x.imel + " · " + x.tel + " · " + dola(x.solde) + " (" + x.solde + " G)" + (x.parrain ? " · envite pa " + x.parrain : "")); });
+      $("a-stat").textContent = q.size + " itilizatè · " + dola(total) + " (" + total + " G) nan solda yo";
     }, rate));
     stops.push(db.collection("retraits").onSnapshot(q => {
       $("a-ret").innerHTML = q.empty ? "Poko gen demann." : "";
       q.docs.sort((a,b) => (b.data().date?.seconds||0) - (a.data().date?.seconds||0)).forEach(d => {
         const x = d.data();
-        const c = carte($("a-ret"), x.tel + " · " + (x.nom || "Inconnu") + " · voye " + x.net + " G (demann " + x.brut + " G) · " + x.statut);
+        const c = carte($("a-ret"), x.tel + " · " + (x.nom || "Inconnu") + " · voye " + x.net + " G (demann " + dola(x.brut) + ") · " + x.statut);
         if (x.statut === "An atant") {
           bouton(c, "✅ Make kòm peye", () => regler(d.ref, "Peye"));
           bouton(c, "❌ Refize", () => regler(d.ref, "Refize"));
@@ -458,13 +413,13 @@ function demarrer(auth, db){
   function afficher(){
     if (!e) return;
     $("bonjou").textContent = "Bonjou " + e.prenon;
-    $("solde").textContent = e.solde;
-    $("reste").textContent = e.solde >= MIN ? "Ou ka retire!" : "Rete " + (MIN - e.solde) + " G pou retire";
+    $("solde").textContent = dola(e.solde);
+    $("reste").textContent = e.solde >= MIN ? "Ou ka retire!" : "Rete $" + ((250 - Math.floor(e.solde * 100 / TAUX)) / 100).toFixed(2) + " pou retire";
     $("retire").disabled = e.solde < MIN;
     const kod = kodDe(auth.currentUser.uid);
     $("kod").textContent = kod;
     $("lyen").textContent = location.origin + location.pathname + "?k=" + kod;
-    $("bonis").textContent = e.bonis || 0;
+    $("bonis").textContent = dola(e.bonis);
     if (!$("rtel").value) $("rtel").value = e.tel || "";
     ouvrirMur();
   }
@@ -507,10 +462,10 @@ function demarrer(auth, db){
   }
   const https = x => typeof x === "string" && x.startsWith("https://");
   function sevi(d){ return (d.categories || []).join(" ").toLowerCase().includes("survey") ? "Sondaj" : d.type === "multistep" ? "Plizyè etap" : "Yon sèl etap"; }
-  function pri(o){ return (o.rewardUpTo ? "jiska " : "") + (o.rewardIsVariable && !o.reward ? "montan an chanje" : Math.floor(o.reward) + " G"); }
+  function pri(o){ return (o.rewardUpTo ? "jiska " : "") + (o.rewardIsVariable && !o.reward ? "montan an chanje" : dola(o.reward)); }
   const ETA = {pending:"⏳ Ap verifye", credited:"✅ Peye", rejected:"❌ Refize", reversed:"↩️ Anile"};
   const pouOf = (fet, o) => (fet || []).filter(c => String(c.offerId) === String(o.id) || String(c.offerId) === String(o.externalId));
-  const montan = v => v > 0 && v < 1 ? "mwens pase 1 G" : Math.floor(v) + " G";
+  const montan = v => v > 0 && v < 1.3 ? "mwens pase $0.01" : dola(v);
   async function mande(q){
     const r = await fetch(OFFRES + q, {headers:{Authorization:"Bearer " + await auth.currentUser.getIdToken()}});
     if (!r.ok) throw new Error(r.status);
@@ -591,7 +546,7 @@ function demarrer(auth, db){
     $("v-admin").hidden = !(patron && u.emailVerified);
     $("verif").hidden = !(patron && !u.emailVerified);
     ["a-stat","a-ret","a-usr","a-com"].forEach(i => $(i).innerHTML = "");
-    if (!u) { $("taches").innerHTML = ""; $("sond").innerHTML = ""; delete $("sond").dataset.u; return aller("landing"); }
+    if (!u) { $("taches").innerHTML = ""; return aller("landing"); }
     if (patron && u.emailVerified) ouvrirAdmin();
     let premier = true;
     stops.push(moi().onSnapshot(d => {
@@ -614,7 +569,7 @@ function demarrer(auth, db){
     stops.push(db.collection("retraits").where("uid","==",u.uid).onSnapshot(q => {
       $("istorik").textContent = q.empty ? "Poko gen retrè." : "";
       q.docs.map(d => d.data()).sort((a,b) => (b.date?.seconds||0) - (a.date?.seconds||0))
-        .forEach(x => ajouter($("istorik"), (x.date ? x.date.toDate().toLocaleDateString("fr-FR") : "") + " · " + x.net + " G · " + x.statut));
+        .forEach(x => ajouter($("istorik"), (x.date ? x.date.toDate().toLocaleDateString("fr-FR") : "") + " · " + dola(x.net) + " (" + x.net + " G) · " + x.statut));
     }, () => {}));
   });
 
@@ -623,7 +578,6 @@ function demarrer(auth, db){
     if (!v("imel") || !$("imel").checkValidity()) return dire("err","Imel la pa bon.");
     if ($("modpas").value.length < 8) return dire("err","Modpas la twò kout.");
     if (v("tel").length < 8) return dire("err","Nimewo a pa bon.");
-    if (!$("dako").checked) return dire("err","Ou dwe aksepte kondisyon yo.");
     const profil = {nom:v("nom"), prenon:v("prenon"), imel:v("imel"), tel:v("tel"), solde:0, jou:jodi, fini:[], parrain:netwaye(v("parrain"))};
     dire("err","Tann...");
     auth.createUserWithEmailAndPassword(profil.imel, $("modpas").value)
@@ -632,7 +586,6 @@ function demarrer(auth, db){
   };
   $("google").onclick = () => {
     if (!location.protocol.startsWith("http")) return dire("err","Google ap mache lè sit la sou entènèt. Pou kounye a, sèvi ak imel.");
-    if (!$("dako").checked) return dire("err","Ou dwe aksepte kondisyon yo.");
     $("google").disabled = true; dire("err","Tann fenèt Google la...");
     auth.signInWithPopup(new firebase.auth.GoogleAuthProvider())
       .then(() => dire("err",""))
@@ -673,15 +626,16 @@ function demarrer(auth, db){
       .catch(x => alert("Erè: " + x.code));
     $("com").value = "";
   };
+  const anGoud = () => Math.round(Number($("montan").value) * TAUX);
   $("montan").oninput = () => {
-    const m = Number($("montan").value);
-    $("net").textContent = m >= MIN ? "W ap resevwa " + Math.floor(m*(1-FRAIS)) + " G (frè 10%)" : "";
+    const m = anGoud(), net = Math.floor(m*(1-FRAIS));
+    $("net").textContent = m >= MIN ? "W ap resevwa " + net + " G sou NatCash (≈ " + dola(net) + ", frè 10%)" : "";
   };
   $("retire").onclick = () => {
     if (!e || e.solde < MIN) return;
-    const m = Number($("montan").value), tel = v("rtel"), nom = v("rnom") || "Inconnu";
-    if (!Number.isInteger(m) || m < MIN) return dire("msg","Minimòm retrè a se " + MIN + " G.");
-    if (m > e.solde) return dire("msg","Ou gen " + e.solde + " G sèlman.");
+    const m = anGoud(), tel = v("rtel"), nom = v("rnom") || "Inconnu";
+    if (!Number.isInteger(m) || m < MIN) return dire("msg","Minimòm retrè a se " + dola(MIN) + ".");
+    if (m > e.solde) return dire("msg","Ou gen " + dola(e.solde) + " sèlman.");
     if (tel.length < 8 || tel.length > 20) return dire("msg","Nimewo NatCash la pa bon.");
     $("retire").disabled = true;
     const lot = db.batch(), ref = db.collection("retraits").doc();
