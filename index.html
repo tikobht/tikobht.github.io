@@ -75,6 +75,17 @@
   #ed-p[hidden]{display:none}
   #ed-p h2{display:block!important;margin:4px 0 12px}
   #ed-p p{margin-top:8px}
+  #taches .lis{background:#0f1110;color:#eef0ee}
+  #taches .lis .card,#taches .lis details{background:#1a1d1c;color:#eef0ee;border:1px solid #2c302e;box-shadow:none}
+  #taches .lis .etap{border-color:#2c302e}
+  #taches .lis small,#taches .lis .msg{color:#a3aca8}
+  #taches .lis button.sec{background:#1a1d1c;color:#eef0ee;border:1px solid #2c302e}
+  #taches .lis .pri{color:#f0c440}
+  #taches .lis .alet{color:#ff7b7b}
+  #taches .ong{display:flex;gap:8px;overflow-x:auto;margin:10px 0}
+  #taches .ong button{width:auto;flex:none;margin:0;border-radius:99px;padding:9px 15px}
+  #taches .ong button.on{background:#eef0ee;color:#111}
+  #taches .lis input,#taches .lis select{background:#1a1d1c;color:#eef0ee;border-color:#2c302e;margin:0 0 8px;font-size:16px}
   @media (display-mode: standalone){.enstale{display:none}}
 </style>
 </head>
@@ -489,16 +500,38 @@ function demarrer(auth, db){
         const k = el(lis, "details"); el(k, "summary", "📋 Sa w gentan fè (" + fet.length + ")");
         fet.forEach(c => { const r = el(k, "div", "", "etap"); el(r, "div", c.offerName); el(r, "small", (ETA[c.status] || c.status) + " · " + montan(c.currencyAmount)); });
       }
-      data.offers.forEach(o => {
-        const c = el(lis, "div", "", "card of"); image(c, o.image);
-        const t = el(c, "div"); el(t, "b", o.name); el(t, "div", sevi(o));
-        el(t, "div", pri(o), "pri");
-        const n = pouOf(fet, o).filter(c => c.status === "credited").length;
-        if (n) el(t, "div", "✅ Ou fè " + n + " etap");
-        if (DEPANS.test(o.requirements + " " + o.description)) el(t, "div", "⚠️ Ka mande depanse lajan", "alet");
-        c.onclick = () => detay(o, lis);
+      const sondaj = o => sevi(o) === "Sondaj";
+      const max = o => Number(o.reward) || 0;
+      const ong = el(lis, "div", "", "ong");
+      const chache = el(lis, "input"); chache.type = "search"; chache.placeholder = "Chèche yon travay";
+      const triye = el(lis, "select");
+      ["Rekòmande", "Pi gwo peman anvan", "Pi piti peman anvan"].forEach(x => el(triye, "option", x));
+      const bwat = el(lis, "div");
+      let kat = "tout";
+      const kategori = [["tout", "Tout", () => true], ["sondaj", "Sondaj", sondaj], ["app", "Jwèt ak app", o => !sondaj(o)]];
+      function montre(){
+        const q = chache.value.trim().toLowerCase();
+        const chwa = data.offers.filter(kategori.find(k => k[0] === kat)[2]).filter(o => (o.name || "").toLowerCase().includes(q));
+        if (triye.selectedIndex) chwa.sort((x, y) => triye.selectedIndex === 1 ? max(y) - max(x) : max(x) - max(y));
+        bwat.textContent = "";
+        el(bwat, "small", chwa.length + " travay");
+        chwa.forEach(o => {
+          const c = el(bwat, "div", "", "card of"); image(c, o.image);
+          const t = el(c, "div"); el(t, "b", o.name); el(t, "div", sevi(o));
+          el(t, "div", pri(o), "pri");
+          const n = pouOf(fet, o).filter(c => c.status === "credited").length;
+          if (n) el(t, "div", "✅ Ou fè " + n + " etap");
+          if (DEPANS.test(o.requirements + " " + o.description)) el(t, "div", "⚠️ Ka mande depanse lajan", "alet");
+          c.onclick = () => detay(o, lis);
+        });
+      }
+      kategori.forEach(([id, non, f]) => {
+        const b = el(ong, "button", non + " " + data.offers.filter(f).length, id === kat ? "sec on" : "sec"); b.type = "button";
+        b.onclick = () => { kat = id; ong.querySelectorAll("button").forEach(x => x.classList.toggle("on", x === b)); montre(); };
       });
-      const b = el(lis, "button", "📺 Piblisite ak tout lòt travay (anglè, an goud)", "sec"); b.onclick = murOriginal; lis.prepend(b);
+      const pib = el(ong, "button", "📺 Piblisite (anglè)", "sec"); pib.type = "button"; pib.onclick = murOriginal;
+      chache.oninput = triye.onchange = montre;
+      montre();
     } catch(x) { if (lis.isConnected) murOriginal(); }
   }
   async function detay(o, lis){
