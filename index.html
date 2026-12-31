@@ -472,7 +472,8 @@ function demarrer(auth, db){
     return r.json();
   }
   function murOriginal(){
-    $("taches").innerHTML = '<iframe title="Travay yo"></iframe>';
+    $("taches").innerHTML = '<div style="display:flex;flex-direction:column;height:100%"><button type="button" class="sec" style="margin:0;border-radius:0;flex:none">← Lis an kreyòl</button><iframe title="Travay yo" style="flex:1;min-height:0"></iframe></div>';
+    $("taches").querySelector("button").onclick = lisTravay;
     $("taches").querySelector("iframe").src = MUR + encodeURIComponent(auth.currentUser.uid);
   }
   function image(parent, url){ if (https(url)) { const i = el(parent, "img"); i.alt = ""; i.src = url; } }
@@ -497,7 +498,7 @@ function demarrer(auth, db){
         if (DEPANS.test(o.requirements + " " + o.description)) el(t, "div", "⚠️ Ka mande depanse lajan", "alet");
         c.onclick = () => detay(o, lis);
       });
-      const b = el(lis, "button", "Wè paj orijinal la (anglè)", "sec"); b.onclick = murOriginal;
+      const b = el(lis, "button", "📺 Piblisite ak tout lòt travay (anglè, an goud)", "sec"); b.onclick = murOriginal; lis.prepend(b);
     } catch(x) { if (lis.isConnected) murOriginal(); }
   }
   async function detay(o, lis){
