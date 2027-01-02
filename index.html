@@ -101,7 +101,7 @@
   <section id="landing" class="page on">
     <div class="hero">
       <h1>Ti tan ou gen valè.</h1>
-      <p>Reponn kesyon ak sondaj sou telefòn ou, epi ranmase rekonpans an dola.</p>
+      <p>Reponn kesyon ak sondaj sou telefòn ou, epi ranmase rekonpans an goud.</p>
       <button data-go="login">Kreye kont mwen</button>
       <small>Enskripsyon an gratis.</small>
     </div>
@@ -118,7 +118,7 @@
     <h2>Kijan sa mache</h2>
     <div class="card"><b>1. Enskri</b><br><small>Mete non, prenon, imel, modpas ak nimewo ou.</small></div>
     <div class="card"><b>2. Fè travay yo</b><br><small>Kèk ti travay chak jou.</small></div>
-    <div class="card"><b>3. Retire</b><br><small>Lè ou rive $2.50, mande retrè a. Peman an fèt an goud sou NatCash ($1 = 130 G).</small></div>
+    <div class="card"><b>3. Retire</b><br><small>Lè ou rive 325 G, mande retrè a. Peman an fèt sou NatCash.</small></div>
     <h2>Kesyon moun poze</h2>
     <details><summary>Konbyen mwen ka fè?</summary>Se ti kòb, se pa yon salè. Sa depann de kantite travay ki disponib.</details>
     <details><summary>Konbyen retrè a koute?</summary>10% sou chak retrè.</details>
@@ -152,7 +152,7 @@
   <section id="home" class="page">
     <div class="hero">
       <small id="bonjou"></small>
-      <div class="solde"><span id="solde">$0.00</span></div>
+      <div class="solde"><span id="solde">0 G</span></div>
       <small id="reste"></small>
     </div>
     <h2>Jodi a</h2>
@@ -197,9 +197,9 @@
   <section id="withdraw" class="page">
     <h2>Retrè</h2>
     <div class="card">
-      <small>Minimòm $2.50 · Frè 10% · $1 = 130 G · Peman yo poko aktive</small>
+      <small>Minimòm 325 G · Frè 10% · Peman yo poko aktive</small>
       <select id="mode"><option>NatCash</option></select>
-      <input id="montan" type="number" inputmode="decimal" min="2.50" step="0.01" placeholder="Kantite kòb pou retire ($)">
+      <input id="montan" type="number" inputmode="decimal" min="325" step="1" placeholder="Kantite kòb pou retire (G)">
       <input id="rtel" type="tel" autocomplete="tel" placeholder="Nimewo NatCash">
       <input id="rnom" autocomplete="name" maxlength="60" placeholder="Non sou NatCash la">
       <p class="msg" id="net"></p>
@@ -230,7 +230,7 @@
       <button id="chanje">Chanje modpas</button>
       <p class="msg" id="mpmsg"></p>
     </div>
-    <details><summary>Règ yo</summary>Yon sèl kont pou chak moun. Pa triche. Minimòm retrè: $2.50. Frè: 10%. $1 = 130 G. Retrè sou NatCash sèlman.</details>
+    <details><summary>Règ yo</summary>Yon sèl kont pou chak moun. Pa triche. Minimòm retrè: 325 G. Frè: 10%. Retrè sou NatCash sèlman.</details>
     <details><summary>Konfidansyalite</summary>Non, prenon, imel, nimewo, solda ak demann retrè ou anrejistre nan Firebase (Google). Lòt manm yo wè prenon ou ak kòmantè ou. Ekip Ti Kòb la pa wè modpas ou.</details>
     <button type="button" class="sec" data-go="help">💬 Èd ak kontak</button>
     <button id="v-admin" data-go="admin" hidden>🛠️ Paj admin</button>
@@ -242,11 +242,11 @@
   <section id="invite" class="page">
     <h2>👥 Parennaj</h2>
     <div class="card"><b>Kòd ou: <span id="kod"></span></b><br>
-      <small>Ou touche $0.03 + 5% sou premye retrè chak moun ou envite, lè nou peye l. Apre sa, 5% sou chak lòt retrè li.</small>
+      <small>Ou touche 5 G + 5% sou premye retrè chak moun ou envite, lè nou peye l. Apre sa, 5% sou chak lòt retrè li.</small>
       <p class="msg" id="lyen" style="word-break:break-all"></p>
       <button id="pataje">📤 Pataje lyen an</button>
       <p class="msg" id="pmsg"></p>
-      <small>Ou deja touche: <b><span id="bonis">$0.00</span></b></small></div>
+      <small>Ou deja touche: <b><span id="bonis">0 G</span></b></small></div>
   </section>
 
   <section id="help" class="page">
@@ -254,8 +254,8 @@
     <h2>🤖 Asistan</h2>
     <div class="card">
       <small>Chwazi yon kesyon.</small>
-      <button class="sec" data-rep="Fè travay yo, ou ranmase rekonpans an dola.">Kijan pou m touche?</button>
-      <button class="sec" data-rep="Lè ou gen $2.50. Frè a se 10%.">Kilè m ka retire?</button>
+      <button class="sec" data-rep="Fè travay yo, ou ranmase rekonpans an goud.">Kijan pou m touche?</button>
+      <button class="sec" data-rep="Lè ou gen 325 G. Frè a se 10%.">Kilè m ka retire?</button>
       <button class="sec" data-rep="Ekri nou pa imel, anba paj sa a.">Mwen gen yon pwoblèm</button>
       <p class="msg" id="rep"></p>
     </div>
@@ -296,9 +296,8 @@
 <script>
 const GMAIL = "ralphcharles256@gmail.com", DON = "+509 3564 4680";
 const ADMIN = GMAIL;
-const TAUX = 130; // 1 USD = 130 G
-const MIN = 325, FRAIS = 0.10; // an goud (325 G = $2.50)
-const dola = g => "$" + (Math.floor((g || 0) * 100 / TAUX) / 100).toFixed(2);
+const MIN = 325, FRAIS = 0.10; // an goud
+const dola = g => (Math.floor((g || 0) * 100 + 1e-6) / 100) + " G";
 const MUR = "https://offerwall.gg/wall/788c891543732ba0b92eb841867cb89d?userId=";
 const $ = id => document.getElementById(id);
 const jodi = new Date().toDateString();
@@ -406,8 +405,8 @@ function demarrer(auth, db){
     stops.push(db.collection("users").onSnapshot(q => {
       let total = 0; $("a-usr").innerHTML = "";
       q.forEach(d => { const x = d.data(); total += x.solde || 0;
-        carte($("a-usr"), x.prenon + " " + x.nom + " · " + x.imel + " · " + x.tel + " · " + dola(x.solde) + " (" + x.solde + " G)" + (x.parrain ? " · envite pa " + x.parrain : "")); });
-      $("a-stat").textContent = q.size + " itilizatè · " + dola(total) + " (" + total + " G) nan solda yo";
+        carte($("a-usr"), x.prenon + " " + x.nom + " · " + x.imel + " · " + x.tel + " · " + dola(x.solde) + (x.parrain ? " · envite pa " + x.parrain : "")); });
+      $("a-stat").textContent = q.size + " itilizatè · " + dola(total) + " nan solda yo";
     }, rate));
     stops.push(db.collection("retraits").onSnapshot(q => {
       $("a-ret").innerHTML = q.empty ? "Poko gen demann." : "";
@@ -430,7 +429,7 @@ function demarrer(auth, db){
     if (!e) return;
     $("bonjou").textContent = "Bonjou " + e.prenon;
     $("solde").textContent = dola(e.solde);
-    $("reste").textContent = e.solde >= MIN ? "Ou ka retire!" : "Rete $" + ((250 - Math.floor(e.solde * 100 / TAUX)) / 100).toFixed(2) + " pou retire";
+    $("reste").textContent = e.solde >= MIN ? "Ou ka retire!" : "Rete " + dola(MIN - e.solde) + " pou retire";
     $("retire").disabled = e.solde < MIN;
     const kod = kodDe(auth.currentUser.uid);
     $("kod").textContent = kod;
@@ -492,7 +491,7 @@ function demarrer(auth, db){
   function pri(o){ return (o.rewardUpTo ? "jiska " : "") + (o.rewardIsVariable && !o.reward ? "montan an chanje" : montan(o.reward)); }
   const ETA = {pending:"⏳ Ap verifye", credited:"✅ Peye", rejected:"❌ Refize", reversed:"↩️ Anile"};
   const pouOf = (fet, o) => (fet || []).filter(c => String(c.offerId) === String(o.id) || String(c.offerId) === String(o.externalId));
-  const montan = v => v > 0 && v < 1.3 ? (Number(v) < 0.01 ? "mwens pase 0.01" : Number(v).toFixed(2)) + " goud" : dola(v);
+  const montan = v => v > 0 && v < 0.01 ? "mwens pase 0.01 G" : dola(v);
   async function mande(q){
     const r = await fetch(OFFRES + q, {headers:{Authorization:"Bearer " + await auth.currentUser.getIdToken()}});
     if (!r.ok) throw new Error(r.status);
@@ -530,17 +529,20 @@ function demarrer(auth, db){
   async function lisDe(){
     const r = await fetch(OFFRES2, {headers:{Authorization:"Bearer " + await auth.currentUser.getIdToken()}});
     if (!r.ok) throw new Error(r.status);
-    return (await r.json()).offers.filter(o => o.reward > 0 && bonAparey(o.devices)).map(o => ({
+    const j = await r.json();
+    const lis2 = j.offers.filter(o => o.reward > 0 && bonAparey(o.devices)).map(o => ({
       me: true, feed: o.kat, id: o.id, name: san(o.name), description: san(o.description), requirements: san(o.instructions),
       image: o.image, reward: o.reward, clickUrl: o.url, categories: o.categories || [], info: enfo(o),
       proofType: o.proofType || "", proofText: san(o.proofText),
       type: (o.steps || []).length > 1 ? "multistep" : "single",
       goals: (o.steps || []).length > 1 ? o.steps.map(g => ({goalId: g.id, description: san(g.label), reward: g.reward})) : []
     }));
+    lis2.fet = j.fet || [];
+    return lis2;
   }
   function enfo(o){
     if (o.kat === "ptc") return "Louvri piblisite a epi gade l" + (o.duration ? " pandan " + o.duration + " segonn" : "") + ". Pa fèmen paj la anvan tan an fini.";
-    if (o.kat === "lyen") return "Louvri lyen an epi swiv etap yo jouk nan fen. Pa telechaje anyen epi pa bay okenn enfòmasyon pèsonèl." + (o.views ? " Ou ka fè l " + o.views + " fwa ankò." : "");
+    if (o.kat === "lyen") return "Louvri lyen an epi swiv etap yo jouk nan fen. Pa telechaje anyen epi pa bay okenn enfòmasyon pèsonèl. Tan an pa fikse: li depann de kantite paj ak piblisite lyen an genyen." + (o.views ? " Ou ka fè l " + o.views + " fwa ankò." : "");
     if (o.kat === "sondaj") return "Reponn tout kesyon yo ak verite." + (o.loi ? " Li pran anviwon " + o.loi + " minit." : "");
     if (o.kat === "travay") return "Fè sa yo mande a, epi voye prèv la anba a.";
     return "";
@@ -562,7 +564,7 @@ function demarrer(auth, db){
       const [a, b] = await Promise.allSettled([mande(""), lisDe()]);
       const data = a.status === "fulfilled" ? a.value : {offers: [], fet: []};
       data.offers = data.offers.concat(b.status === "fulfilled" ? b.value : []);
-      const fet = data.fet || [];
+      const fet = (data.fet || []).concat(b.status === "fulfilled" ? b.value.fet : []);
       if (!data.offers.length && !fet.length) throw new Error("vid");
       lis.textContent = "";
       if (fet.length) {
@@ -706,7 +708,7 @@ function demarrer(auth, db){
     stops.push(db.collection("retraits").where("uid","==",u.uid).onSnapshot(q => {
       $("istorik").textContent = q.empty ? "Poko gen retrè." : "";
       q.docs.map(d => d.data()).sort((a,b) => (b.date?.seconds||0) - (a.date?.seconds||0))
-        .forEach(x => ajouter($("istorik"), (x.date ? x.date.toDate().toLocaleDateString("fr-FR") : "") + " · " + dola(x.net) + " (" + x.net + " G) · " + x.statut));
+        .forEach(x => ajouter($("istorik"), (x.date ? x.date.toDate().toLocaleDateString("fr-FR") : "") + " · " + dola(x.net) + " · " + x.statut));
     }, () => {}));
   });
 
@@ -763,10 +765,10 @@ function demarrer(auth, db){
       .catch(x => alert("Erè: " + x.code));
     $("com").value = "";
   };
-  const anGoud = () => Math.round(Number($("montan").value) * TAUX);
+  const anGoud = () => Math.floor(Number($("montan").value));
   $("montan").oninput = () => {
     const m = anGoud(), net = Math.floor(m*(1-FRAIS));
-    $("net").textContent = m >= MIN ? "W ap resevwa " + net + " G sou NatCash (≈ " + dola(net) + ", frè 10%)" : "";
+    $("net").textContent = m >= MIN ? "W ap resevwa " + net + " G sou NatCash (frè 10%)" : "";
   };
   $("retire").onclick = () => {
     if (!e || e.solde < MIN) return;
