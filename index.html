@@ -539,6 +539,7 @@ function demarrer(auth, db){
       goals: (o.steps || []).length > 1 ? o.steps.map(g => ({goalId: g.id, description: san(g.label), reward: g.reward})) : []
     }));
     lis2.fet = j.fet || [];
+    lis2.forEach(o => o.le = Date.now());
     return lis2;
   }
   function enfo(o){
@@ -623,7 +624,10 @@ function demarrer(auth, db){
     const tout = [o.requirements, o.description, ...goals.map(g => g.description)].join(" ");
     if (DEPANS.test(tout)) el(d, "div", "⚠️ Atansyon: travay sa a ka mande w depanse vrè lajan. Li byen anvan w kòmanse.", "card alet");
     if (o.info) el(d, "div", o.info, "card");
-    if (https(o.clickUrl)) { const a = el(d, "a", "Kòmanse travay la", "go"); a.href = o.clickUrl; a.target = "_blank"; a.rel = "noopener"; }
+    if (https(o.clickUrl)) { const a = el(d, "a", "Kòmanse travay la", "go"); a.href = o.clickUrl; a.target = "_blank"; a.rel = "noopener";
+      // Lyen offerwall.me yo dire 15 minit sèlman: si lis la vin ansyen, rechaje l
+      if (o.me) a.onclick = ev => { if (Date.now() - o.le > 10 * 60000) { ev.preventDefault(); d.remove(); alert("Lyen an te ekspire. M ap rechaje lis la, apre sa louvri travay la ankò."); lisTravay(); } };
+    }
     const teks = [...new Set([o.requirements, o.description, ...goals.map((g, i) => (i + 1) + ". " + g.description)].filter(Boolean))].join("\n").slice(0, 4000);
     if (teks) { const tr = el(d, "a", "🌐 Tradui an kreyòl", "go tr"); tr.href = "https://translate.google.com/?sl=en&tl=ht&op=translate&text=" + encodeURIComponent(teks); tr.target = "_blank"; tr.rel = "noopener"; }
     if (o.feed === "travay") prev(d, o);
