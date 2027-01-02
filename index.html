@@ -82,11 +82,6 @@
   #taches .lis button.sec{background:#1a1d1c;color:#eef0ee;border:1px solid #2c302e}
   #taches .lis .pri{color:#f0c440}
   #taches .lis .alet{color:#ff7b7b}
-  #taches .kaz{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;margin:12px 0}
-  #taches .kaz button{min-width:0;font-size:13px;margin:0;padding:9px 6px;border-radius:16px;display:flex;flex-direction:column;align-items:center;gap:2px;background:linear-gradient(160deg,#262b29,#171a19);color:#eef0ee;border:2px solid #2c302e}
-  #taches .kaz button:first-child{grid-column:1/-1;flex-direction:row;justify-content:center;gap:10px}
-  #taches .kaz button span{font-size:22px}
-  #taches .kaz button.on{border-color:#f5c542;background:linear-gradient(160deg,#3a3420,#1d1b14)}
   #taches .ong{display:flex;gap:8px;overflow-x:auto;margin:10px 0}
   #taches .ong button{width:auto;flex:none;margin:0;border-radius:99px;padding:9px 15px}
   #taches .ong button.on{background:#eef0ee;color:#111}
@@ -101,7 +96,7 @@
   <section id="landing" class="page on">
     <div class="hero">
       <h1>Ti tan ou gen valè.</h1>
-      <p>Reponn kesyon ak sondaj sou telefòn ou, epi ranmase rekonpans an goud.</p>
+      <p>Reponn kesyon ak sondaj sou telefòn ou, epi ranmase rekonpans an dola.</p>
       <button data-go="login">Kreye kont mwen</button>
       <small>Enskripsyon an gratis.</small>
     </div>
@@ -118,7 +113,7 @@
     <h2>Kijan sa mache</h2>
     <div class="card"><b>1. Enskri</b><br><small>Mete non, prenon, imel, modpas ak nimewo ou.</small></div>
     <div class="card"><b>2. Fè travay yo</b><br><small>Kèk ti travay chak jou.</small></div>
-    <div class="card"><b>3. Retire</b><br><small>Lè ou rive 325 G, mande retrè a. Peman an fèt sou NatCash.</small></div>
+    <div class="card"><b>3. Retire</b><br><small>Lè ou rive $2.50, mande retrè a. Peman an fèt an goud sou NatCash ($1 = 130 G).</small></div>
     <h2>Kesyon moun poze</h2>
     <details><summary>Konbyen mwen ka fè?</summary>Se ti kòb, se pa yon salè. Sa depann de kantite travay ki disponib.</details>
     <details><summary>Konbyen retrè a koute?</summary>10% sou chak retrè.</details>
@@ -152,7 +147,7 @@
   <section id="home" class="page">
     <div class="hero">
       <small id="bonjou"></small>
-      <div class="solde"><span id="solde">0 G</span></div>
+      <div class="solde"><span id="solde">$0.00</span></div>
       <small id="reste"></small>
     </div>
     <h2>Jodi a</h2>
@@ -197,9 +192,9 @@
   <section id="withdraw" class="page">
     <h2>Retrè</h2>
     <div class="card">
-      <small>Minimòm 325 G · Frè 10% · Peman yo poko aktive</small>
+      <small>Minimòm $2.50 · Frè 10% · $1 = 130 G · Peman yo poko aktive</small>
       <select id="mode"><option>NatCash</option></select>
-      <input id="montan" type="number" inputmode="decimal" min="325" step="1" placeholder="Kantite kòb pou retire (G)">
+      <input id="montan" type="number" inputmode="decimal" min="2.50" step="0.01" placeholder="Kantite kòb pou retire ($)">
       <input id="rtel" type="tel" autocomplete="tel" placeholder="Nimewo NatCash">
       <input id="rnom" autocomplete="name" maxlength="60" placeholder="Non sou NatCash la">
       <p class="msg" id="net"></p>
@@ -230,7 +225,7 @@
       <button id="chanje">Chanje modpas</button>
       <p class="msg" id="mpmsg"></p>
     </div>
-    <details><summary>Règ yo</summary>Yon sèl kont pou chak moun. Pa triche. Minimòm retrè: 325 G. Frè: 10%. Retrè sou NatCash sèlman.</details>
+    <details><summary>Règ yo</summary>Yon sèl kont pou chak moun. Pa triche. Minimòm retrè: $2.50. Frè: 10%. $1 = 130 G. Retrè sou NatCash sèlman.</details>
     <details><summary>Konfidansyalite</summary>Non, prenon, imel, nimewo, solda ak demann retrè ou anrejistre nan Firebase (Google). Lòt manm yo wè prenon ou ak kòmantè ou. Ekip Ti Kòb la pa wè modpas ou.</details>
     <button type="button" class="sec" data-go="help">💬 Èd ak kontak</button>
     <button id="v-admin" data-go="admin" hidden>🛠️ Paj admin</button>
@@ -242,11 +237,11 @@
   <section id="invite" class="page">
     <h2>👥 Parennaj</h2>
     <div class="card"><b>Kòd ou: <span id="kod"></span></b><br>
-      <small>Ou touche 5 G + 5% sou premye retrè chak moun ou envite, lè nou peye l. Apre sa, 5% sou chak lòt retrè li.</small>
+      <small>Ou touche $0.03 + 5% sou premye retrè chak moun ou envite, lè nou peye l. Apre sa, 5% sou chak lòt retrè li.</small>
       <p class="msg" id="lyen" style="word-break:break-all"></p>
       <button id="pataje">📤 Pataje lyen an</button>
       <p class="msg" id="pmsg"></p>
-      <small>Ou deja touche: <b><span id="bonis">0 G</span></b></small></div>
+      <small>Ou deja touche: <b><span id="bonis">$0.00</span></b></small></div>
   </section>
 
   <section id="help" class="page">
@@ -254,8 +249,8 @@
     <h2>🤖 Asistan</h2>
     <div class="card">
       <small>Chwazi yon kesyon.</small>
-      <button class="sec" data-rep="Fè travay yo, ou ranmase rekonpans an goud.">Kijan pou m touche?</button>
-      <button class="sec" data-rep="Lè ou gen 325 G. Frè a se 10%.">Kilè m ka retire?</button>
+      <button class="sec" data-rep="Fè travay yo, ou ranmase rekonpans an dola.">Kijan pou m touche?</button>
+      <button class="sec" data-rep="Lè ou gen $2.50. Frè a se 10%.">Kilè m ka retire?</button>
       <button class="sec" data-rep="Ekri nou pa imel, anba paj sa a.">Mwen gen yon pwoblèm</button>
       <p class="msg" id="rep"></p>
     </div>
@@ -296,8 +291,9 @@
 <script>
 const GMAIL = "ralphcharles256@gmail.com", DON = "+509 3564 4680";
 const ADMIN = GMAIL;
-const MIN = 325, FRAIS = 0.10; // an goud
-const dola = g => (Math.floor((g || 0) * 100 + 1e-6) / 100) + " G";
+const TAUX = 130; // 1 USD = 130 G
+const MIN = 325, FRAIS = 0.10; // an goud (325 G = $2.50)
+const dola = g => "$" + (Math.floor((g || 0) * 100 / TAUX) / 100).toFixed(2);
 const MUR = "https://offerwall.gg/wall/788c891543732ba0b92eb841867cb89d?userId=";
 const $ = id => document.getElementById(id);
 const jodi = new Date().toDateString();
@@ -405,8 +401,8 @@ function demarrer(auth, db){
     stops.push(db.collection("users").onSnapshot(q => {
       let total = 0; $("a-usr").innerHTML = "";
       q.forEach(d => { const x = d.data(); total += x.solde || 0;
-        carte($("a-usr"), x.prenon + " " + x.nom + " · " + x.imel + " · " + x.tel + " · " + dola(x.solde) + (x.parrain ? " · envite pa " + x.parrain : "")); });
-      $("a-stat").textContent = q.size + " itilizatè · " + dola(total) + " nan solda yo";
+        carte($("a-usr"), x.prenon + " " + x.nom + " · " + x.imel + " · " + x.tel + " · " + dola(x.solde) + " (" + x.solde + " G)" + (x.parrain ? " · envite pa " + x.parrain : "")); });
+      $("a-stat").textContent = q.size + " itilizatè · " + dola(total) + " (" + total + " G) nan solda yo";
     }, rate));
     stops.push(db.collection("retraits").onSnapshot(q => {
       $("a-ret").innerHTML = q.empty ? "Poko gen demann." : "";
@@ -429,7 +425,7 @@ function demarrer(auth, db){
     if (!e) return;
     $("bonjou").textContent = "Bonjou " + e.prenon;
     $("solde").textContent = dola(e.solde);
-    $("reste").textContent = e.solde >= MIN ? "Ou ka retire!" : "Rete " + dola(MIN - e.solde) + " pou retire";
+    $("reste").textContent = e.solde >= MIN ? "Ou ka retire!" : "Rete $" + ((250 - Math.floor(e.solde * 100 / TAUX)) / 100).toFixed(2) + " pou retire";
     $("retire").disabled = e.solde < MIN;
     const kod = kodDe(auth.currentUser.uid);
     $("kod").textContent = kod;
@@ -464,17 +460,7 @@ function demarrer(auth, db){
     [/^complete (?:the |a )?survey$/i, "Reponn sondaj la"],
     [/^buy an? ([\w' -]+?) business$/i, "Achte biznis “$1” (nan jwèt la)"],
     [/^make "([^"]+)" upgrade$/i, "Fè amelyorasyon “$1”"],
-    [/^hire ([\w' -]+?) manager$/i, "Anboche manadjè $1"],
-    [/^telegram task$/i, "Travay sou Telegram"],
-    [/^complete offer$/i, "Fini travay la"],
-    [/^complete the advertiser requirements$/i, "Fè sa konpayi a mande a"],
-    [/^install and register$/i, "Telechaje l epi kreye yon kont"],
-    [/^(?:install|download) and (?:play|open)$/i, "Telechaje l epi jwe"],
-    [/^open the app$/i, "Louvri app la"],
-    [/^(?:reach|complete|pass) (?:level|stage) (\d+)$/i, "Rive nivo $1"],
-    [/^(?:reach|complete) (\d+) levels$/i, "Fè $1 nivo"],
-    [/^visit (?:the )?(?:website|site)$/i, "Vizite sit la"],
-    [/^verify (?:your )?e-?mail(?: address)?$/i, "Verifye imel ou"]
+    [/^hire ([\w' -]+?) manager$/i, "Anboche manadjè $1"]
   ];
   function tradui(t){
     const x = (t || "").trim().replace(/[.!]$/, "");
@@ -486,13 +472,11 @@ function demarrer(auth, db){
     if (texte) n.textContent = texte; parent.appendChild(n); return n;
   }
   const https = x => typeof x === "string" && x.startsWith("https://");
-  const NONKAT = {sondaj:"Sondaj", ptc:"Piblisite (PTC)", lyen:"Lyen kout", travay:"Ti travay"};
-  function sevi(d){ if (NONKAT[d.feed]) return NONKAT[d.feed]; return (d.categories || []).join(" ").toLowerCase().includes("survey") ? "Sondaj" : d.type === "multistep" ? "Plizyè etap" : "Yon sèl etap"; }
-  function pri(o){ return (o.rewardUpTo ? "jiska " : "") + (o.rewardIsVariable && !o.reward ? "montan an chanje" : montan(o.reward)); }
+  function sevi(d){ return (d.categories || []).join(" ").toLowerCase().includes("survey") ? "Sondaj" : d.type === "multistep" ? "Plizyè etap" : "Yon sèl etap"; }
+  function pri(o){ return (o.rewardUpTo ? "jiska " : "") + (o.rewardIsVariable && !o.reward ? "montan an chanje" : dola(o.reward)); }
   const ETA = {pending:"⏳ Ap verifye", credited:"✅ Peye", rejected:"❌ Refize", reversed:"↩️ Anile"};
   const pouOf = (fet, o) => (fet || []).filter(c => String(c.offerId) === String(o.id) || String(c.offerId) === String(o.externalId));
-  // Ti montan yo parèt ak chif egzak la (pa janm "0 G")
-  const montan = v => !Number(v) ? "mwens pase 1 G" : v > 0 && v < 0.01 ? Number(v).toFixed(8).replace(/0+$/, "") + " G" : dola(v);
+  const montan = v => v > 0 && v < 1.3 ? "mwens pase $0.01" : dola(v);
   async function mande(q){
     const r = await fetch(OFFRES + q, {headers:{Authorization:"Bearer " + await auth.currentUser.getIdToken()}});
     if (!r.ok) throw new Error(r.status);
@@ -518,94 +502,50 @@ function demarrer(auth, db){
       bwat.querySelector("p").replaceWith(f);
     } catch(x) { bwat.querySelector("p").textContent = "Travay yo pa louvri. Eseye ankò pita."; }
   }
-  const OFFRES2 = "https://tikob-serveur.netlify.app/.netlify/functions/offerwallme-offres";
-  const san = t => String(t || "").replace(/<[^>]*>/g, " ").trim();
-  function bonAparey(devs){
-    const d = (devs || []).join(" ").toLowerCase(), ua = navigator.userAgent;
-    const ios = /ios|iphone|ipad/.test(d), and = /android/.test(d);
-    if (/iPhone|iPad/.test(ua)) return !(and && !ios);
-    if (/Android/.test(ua)) return !(ios && !and);
-    return true;
-  }
-  async function lisDe(){
-    const r = await fetch(OFFRES2, {headers:{Authorization:"Bearer " + await auth.currentUser.getIdToken()}});
-    if (!r.ok) throw new Error(r.status);
-    const j = await r.json();
-    const lis2 = j.offers.filter(o => o.reward > 0 && bonAparey(o.devices)).map(o => ({
-      me: true, feed: o.kat, id: o.id, name: san(o.name), description: san(o.description), requirements: san(o.instructions),
-      image: o.image, reward: o.reward, clickUrl: o.url, categories: o.categories || [], info: enfo(o),
-      proofType: o.proofType || "", proofText: san(o.proofText),
-      type: (o.steps || []).length > 1 ? "multistep" : "single",
-      goals: (o.steps || []).length > 1 ? o.steps.map(g => ({goalId: g.id, description: san(g.label), reward: g.reward})) : []
-    }));
-    lis2.fet = j.fet || [];
-    lis2.forEach(o => o.le = Date.now());
-    return lis2;
-  }
-  function enfo(o){
-    if (o.kat === "ptc") return "Louvri piblisite a epi gade l" + (o.duration ? " pandan " + o.duration + " segonn" : "") + ". Pa fèmen paj la anvan tan an fini.";
-    if (o.kat === "lyen") return "Louvri lyen an epi swiv etap yo jouk nan fen. Pa telechaje anyen epi pa bay okenn enfòmasyon pèsonèl. Tan an pa fikse: li depann de kantite paj ak piblisite lyen an genyen." + (o.views ? " Ou ka fè l " + o.views + " fwa ankò." : "");
-    if (o.kat === "sondaj") return "Reponn tout kesyon yo ak verite." + (o.loi ? " Li pran anviwon " + o.loi + " minit." : "");
-    if (o.kat === "travay") return "Fè sa yo mande a, epi voye prèv la anba a.";
-    return "";
-  }
-  // Nou klase travay yo dapre mo ki nan non an ak deskripsyon an
-  function kazye(o){
-    if (o.feed && o.feed !== "of") return o.feed;
-    const t = [(o.categories || []).join(" "), o.name, o.description, o.requirements].join(" ").toLowerCase();
-    if (/survey|sondage/.test(t)) return "sondaj";
-    if (/\bgames?\b|\bplay\b|level|puzzle|casino|slots?\b/.test(t)) return "jwet";
-    if (/\bapps?\b|install|download|regist|sign ?up|trial/.test(t)) return "app";
-    return "lot";
-  }
   function image(parent, url){ if (https(url)) { const i = el(parent, "img"); i.alt = ""; i.src = url; } }
   async function lisTravay(){
     $("taches").innerHTML = '<div class="lis"><p class="msg">Ap chèche travay yo...</p></div>';
     const lis = $("taches").firstChild;
     try {
-      const [a, b] = await Promise.allSettled([mande(""), lisDe()]);
-      const data = a.status === "fulfilled" ? a.value : {offers: [], fet: []};
-      data.offers = data.offers.concat(b.status === "fulfilled" ? b.value : []);
-      const fet = (data.fet || []).concat(b.status === "fulfilled" ? b.value.fet : []);
+      const data = await mande("");
+      const fet = data.fet || [];
       if (!data.offers.length && !fet.length) throw new Error("vid");
       lis.textContent = "";
       if (fet.length) {
         const k = el(lis, "details"); el(k, "summary", "📋 Sa w gentan fè (" + fet.length + ")");
         fet.forEach(c => { const r = el(k, "div", "", "etap"); el(r, "div", c.offerName); el(r, "small", (ETA[c.status] || c.status) + " · " + montan(c.currencyAmount)); });
       }
+      const sondaj = o => sevi(o) === "Sondaj";
       const max = o => Number(o.reward) || 0;
-      const ong = el(lis, "div", "", "kaz");
+      const ong = el(lis, "div", "", "ong");
       const chache = el(lis, "input"); chache.type = "search"; chache.placeholder = "Chèche yon travay";
       const triye = el(lis, "select");
       ["Rekòmande", "Pi gwo peman anvan", "Pi piti peman anvan"].forEach(x => el(triye, "option", x));
       const bwat = el(lis, "div");
       let kat = "tout";
-      const kategori = [["tout", "⭐", "Tout", () => true], ["jwet", "🎮", "Jwèt", o => kazye(o) === "jwet"], ["sondaj", "📝", "Sondaj", o => kazye(o) === "sondaj"], ["app", "📱", "Teste app", o => kazye(o) === "app"], ["ptc", "📺", "Piblisite", o => kazye(o) === "ptc"], ["lyen", "🔗", "Lyen kout", o => kazye(o) === "lyen"], ["travay", "🛠️", "Ti travay", o => kazye(o) === "travay"], ["lot", "✨", "Lòt travay", o => kazye(o) === "lot"]];
+      const kategori = [["tout", "Tout", () => true], ["sondaj", "Sondaj", sondaj], ["app", "Jwèt ak app", o => !sondaj(o)]];
       function montre(){
         const q = chache.value.trim().toLowerCase();
-        const chwa = data.offers.filter(kategori.find(k => k[0] === kat)[3]).filter(o => (o.name || "").toLowerCase().includes(q));
+        const chwa = data.offers.filter(kategori.find(k => k[0] === kat)[2]).filter(o => (o.name || "").toLowerCase().includes(q));
         if (triye.selectedIndex) chwa.sort((x, y) => triye.selectedIndex === 1 ? max(y) - max(x) : max(x) - max(y));
         bwat.textContent = "";
         el(bwat, "small", chwa.length + " travay");
         chwa.forEach(o => {
           const c = el(bwat, "div", "", "card of"); image(c, o.image);
-          const t = el(c, "div"); el(t, "b", tradui(o.name) || o.name); el(t, "div", sevi(o));
+          const t = el(c, "div"); el(t, "b", o.name); el(t, "div", sevi(o));
           el(t, "div", pri(o), "pri");
-          const n = (o.me ? [] : pouOf(fet, o)).filter(c => c.status === "credited").length;
+          const n = pouOf(fet, o).filter(c => c.status === "credited").length;
           if (n) el(t, "div", "✅ Ou fè " + n + " etap");
           if (DEPANS.test(o.requirements + " " + o.description)) el(t, "div", "⚠️ Ka mande depanse lajan", "alet");
           c.onclick = () => detay(o, lis);
         });
       }
-      kategori.filter(k => k[0] === "tout" || data.offers.some(k[3])).forEach(([id, ikon, non, f]) => {
-        const b = el(ong, "button", "", id === kat ? "sec on" : "sec"); b.type = "button";
-        el(b, "span", ikon); el(b, "b", non); el(b, "small", data.offers.filter(f).length + " travay");
+      kategori.forEach(([id, non, f]) => {
+        const b = el(ong, "button", non + " " + data.offers.filter(f).length, id === kat ? "sec on" : "sec"); b.type = "button";
         b.onclick = () => { kat = id; ong.querySelectorAll("button").forEach(x => x.classList.toggle("on", x === b)); montre(); };
       });
-      // Bouton lòt miray yo parèt sèlman si lis yo pa rive chaje
-      const anba = el(lis, "div", "", "ong");
-      if (a.status !== "fulfilled") { const pib = el(anba, "button", "📺 Piblisite (anglè)", "sec"); pib.type = "button"; pib.onclick = murOriginal; }
-      if (b.status !== "fulfilled") { const de = el(anba, "button", "💰 Plis travay (anglè)", "sec"); de.type = "button"; de.onclick = murDe; }
+      const pib = el(ong, "button", "📺 Piblisite (anglè)", "sec"); pib.type = "button"; pib.onclick = murOriginal;
+      const de = el(ong, "button", "💰 Plis travay (anglè)", "sec"); de.type = "button"; de.onclick = murDe;
       chache.oninput = triye.onchange = montre;
       montre();
     } catch(x) { if (lis.isConnected) murOriginal(); }
@@ -618,19 +558,13 @@ function demarrer(auth, db){
     const tet = el(d, "div", "", "card of"); image(tet, o.image);
     const t = el(tet, "div"); el(t, "b", o.name); el(t, "div", pri(o), "pri");
     let goals = [], fet = [];
-    if (o.me) goals = o.goals;
-    else try { const r = await mande("?id=" + encodeURIComponent(o.id)); goals = r.offer.goals || []; fet = pouOf(r.fet, o); }
+    try { const r = await mande("?id=" + encodeURIComponent(o.id)); goals = r.offer.goals || []; fet = pouOf(r.fet, o); }
     catch(x) { el(d, "p", "Nou pa ka chaje detay yo. Eseye ankò.", "msg"); return; }
     const tout = [o.requirements, o.description, ...goals.map(g => g.description)].join(" ");
     if (DEPANS.test(tout)) el(d, "div", "⚠️ Atansyon: travay sa a ka mande w depanse vrè lajan. Li byen anvan w kòmanse.", "card alet");
-    if (o.info) el(d, "div", o.info, "card");
-    if (https(o.clickUrl)) { const a = el(d, "a", "Kòmanse travay la", "go"); a.href = o.clickUrl; a.target = "_blank"; a.rel = "noopener";
-      // Lyen offerwall.me yo dire 15 minit sèlman: si lis la vin ansyen, rechaje l
-      if (o.me) a.onclick = ev => { if (Date.now() - o.le > 10 * 60000) { ev.preventDefault(); d.remove(); alert("Lyen an te ekspire. M ap rechaje lis la, apre sa louvri travay la ankò."); lisTravay(); } };
-    }
+    if (https(o.clickUrl)) { const a = el(d, "a", "Kòmanse travay la", "go"); a.href = o.clickUrl; a.target = "_blank"; a.rel = "noopener"; }
     const teks = [...new Set([o.requirements, o.description, ...goals.map((g, i) => (i + 1) + ". " + g.description)].filter(Boolean))].join("\n").slice(0, 4000);
     if (teks) { const tr = el(d, "a", "🌐 Tradui an kreyòl", "go tr"); tr.href = "https://translate.google.com/?sl=en&tl=ht&op=translate&text=" + encodeURIComponent(teks); tr.target = "_blank"; tr.rel = "noopener"; }
-    if (o.feed === "travay") prev(d, o);
     const c = el(d, "div", "", "card"); el(c, "b", "Sa pou w fè");
     [...new Set([o.requirements, o.description].filter(Boolean))].forEach(x => {
       const k = tradui(x); if (k) el(c, "p", k);
@@ -651,34 +585,6 @@ function demarrer(auth, db){
       });
     }
     el(d, "p", "Sa ki ekri an anglè a se li ki konte. Tradiksyon Google la se yon èd, li ka fè erè.", "msg");
-  }
-  // Fotokopi ekran an vin pi piti anvan l pati
-  async function piti(file){
-    const img = await createImageBitmap(file);
-    const k = Math.min(1, 1400 / Math.max(img.width, img.height));
-    const c = document.createElement("canvas"); c.width = Math.round(img.width * k); c.height = Math.round(img.height * k);
-    c.getContext("2d").drawImage(img, 0, 0, c.width, c.height);
-    return c.toDataURL("image/jpeg", 0.8).split(",")[1];
-  }
-  function prev(d, o){
-    const k = el(d, "div", "", "card"); el(k, "b", "Voye prèv ou");
-    if (o.proofText) el(k, "p", o.proofText);
-    const tx = el(k, "textarea"); tx.rows = 4; tx.placeholder = "Ekri prèv ou isit la"; tx.style.width = "100%";
-    el(k, "small", "Screenshot (si yo mande l):");
-    const f = el(k, "input"); f.type = "file"; f.accept = "image/*";
-    const b = el(k, "button", "Voye prèv la"); b.type = "button";
-    const m = el(k, "p", "", "msg");
-    b.onclick = async () => {
-      if (!tx.value.trim() && !f.files[0]) { m.textContent = "Ekri yon bagay oswa chwazi yon screenshot."; return; }
-      b.disabled = true; m.textContent = "Ap voye...";
-      try {
-        const image = f.files[0] ? await piti(f.files[0]) : "";
-        const r = await fetch(OFFRES2, {method:"POST", headers:{Authorization:"Bearer " + await auth.currentUser.getIdToken(), "Content-Type":"application/json"}, body: JSON.stringify({taskId: o.id, proof: tx.value.trim(), image})});
-        const j = await r.json();
-        if (!r.ok) { m.textContent = "Li pa pase: " + (j.msg || j.error); b.disabled = false; return; }
-        m.textContent = "✅ Prèv la voye (" + j.msg + "). Tann yo verifye l.";
-      } catch(x) { m.textContent = "Li pa pase. Eseye ankò."; b.disabled = false; }
-    };
   }
   function remplirProfil(){
     $("pnom").value = e.prenon; $("pfam").value = e.nom; $("pimel").value = e.imel; $("ptel").value = e.tel;
@@ -713,7 +619,7 @@ function demarrer(auth, db){
     stops.push(db.collection("retraits").where("uid","==",u.uid).onSnapshot(q => {
       $("istorik").textContent = q.empty ? "Poko gen retrè." : "";
       q.docs.map(d => d.data()).sort((a,b) => (b.date?.seconds||0) - (a.date?.seconds||0))
-        .forEach(x => ajouter($("istorik"), (x.date ? x.date.toDate().toLocaleDateString("fr-FR") : "") + " · " + dola(x.net) + " · " + x.statut));
+        .forEach(x => ajouter($("istorik"), (x.date ? x.date.toDate().toLocaleDateString("fr-FR") : "") + " · " + dola(x.net) + " (" + x.net + " G) · " + x.statut));
     }, () => {}));
   });
 
@@ -770,10 +676,10 @@ function demarrer(auth, db){
       .catch(x => alert("Erè: " + x.code));
     $("com").value = "";
   };
-  const anGoud = () => Math.floor(Number($("montan").value));
+  const anGoud = () => Math.round(Number($("montan").value) * TAUX);
   $("montan").oninput = () => {
     const m = anGoud(), net = Math.floor(m*(1-FRAIS));
-    $("net").textContent = m >= MIN ? "W ap resevwa " + net + " G sou NatCash (frè 10%)" : "";
+    $("net").textContent = m >= MIN ? "W ap resevwa " + net + " G sou NatCash (≈ " + dola(net) + ", frè 10%)" : "";
   };
   $("retire").onclick = () => {
     if (!e || e.solde < MIN) return;
