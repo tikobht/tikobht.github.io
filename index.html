@@ -491,7 +491,8 @@ function demarrer(auth, db){
   function pri(o){ return (o.rewardUpTo ? "jiska " : "") + (o.rewardIsVariable && !o.reward ? "montan an chanje" : montan(o.reward)); }
   const ETA = {pending:"⏳ Ap verifye", credited:"✅ Peye", rejected:"❌ Refize", reversed:"↩️ Anile"};
   const pouOf = (fet, o) => (fet || []).filter(c => String(c.offerId) === String(o.id) || String(c.offerId) === String(o.externalId));
-  const montan = v => v > 0 && v < 0.01 ? "mwens pase 0.01 G" : dola(v);
+  // Ti montan yo parèt ak chif egzak la (pa janm "0 G")
+  const montan = v => !Number(v) ? "mwens pase 1 G" : v > 0 && v < 0.01 ? Number(v).toFixed(8).replace(/0+$/, "") + " G" : dola(v);
   async function mande(q){
     const r = await fetch(OFFRES + q, {headers:{Authorization:"Bearer " + await auth.currentUser.getIdToken()}});
     if (!r.ok) throw new Error(r.status);
