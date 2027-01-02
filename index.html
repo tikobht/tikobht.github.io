@@ -588,9 +588,10 @@ function demarrer(auth, db){
         el(b, "span", ikon); el(b, "b", non); el(b, "small", data.offers.filter(f).length + " travay");
         b.onclick = () => { kat = id; ong.querySelectorAll("button").forEach(x => x.classList.toggle("on", x === b)); montre(); };
       });
+      // Bouton lòt miray yo parèt sèlman si lis yo pa rive chaje
       const anba = el(lis, "div", "", "ong");
-      const pib = el(anba, "button", "📺 Piblisite (anglè)", "sec"); pib.type = "button"; pib.onclick = murOriginal;
-      const de = el(anba, "button", "💰 Plis travay (anglè)", "sec"); de.type = "button"; de.onclick = murDe;
+      if (a.status !== "fulfilled") { const pib = el(anba, "button", "📺 Piblisite (anglè)", "sec"); pib.type = "button"; pib.onclick = murOriginal; }
+      if (b.status !== "fulfilled") { const de = el(anba, "button", "💰 Plis travay (anglè)", "sec"); de.type = "button"; de.onclick = murDe; }
       chache.oninput = triye.onchange = montre;
       montre();
     } catch(x) { if (lis.isConnected) murOriginal(); }
