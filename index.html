@@ -82,6 +82,11 @@
   #taches .lis button.sec{background:#1a1d1c;color:#eef0ee;border:1px solid #2c302e}
   #taches .lis .pri{color:#f0c440}
   #taches .lis .alet{color:#ff7b7b}
+  #taches .kaz{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:12px 0}
+  #taches .kaz button{margin:0;padding:9px 6px;border-radius:16px;display:flex;flex-direction:column;align-items:center;gap:2px;background:linear-gradient(160deg,#262b29,#171a19);color:#eef0ee;border:2px solid #2c302e}
+  #taches .kaz button:first-child{grid-column:1/-1;flex-direction:row;justify-content:center;gap:10px}
+  #taches .kaz button span{font-size:22px}
+  #taches .kaz button.on{border-color:#f5c542;background:linear-gradient(160deg,#3a3420,#1d1b14)}
   #taches .ong{display:flex;gap:8px;overflow-x:auto;margin:10px 0}
   #taches .ong button{width:auto;flex:none;margin:0;border-radius:99px;padding:9px 15px}
   #taches .ong button.on{background:#eef0ee;color:#111}
@@ -460,7 +465,17 @@ function demarrer(auth, db){
     [/^complete (?:the |a )?survey$/i, "Reponn sondaj la"],
     [/^buy an? ([\w' -]+?) business$/i, "Achte biznis “$1” (nan jwèt la)"],
     [/^make "([^"]+)" upgrade$/i, "Fè amelyorasyon “$1”"],
-    [/^hire ([\w' -]+?) manager$/i, "Anboche manadjè $1"]
+    [/^hire ([\w' -]+?) manager$/i, "Anboche manadjè $1"],
+    [/^telegram task$/i, "Travay sou Telegram"],
+    [/^complete offer$/i, "Fini travay la"],
+    [/^complete the advertiser requirements$/i, "Fè sa konpayi a mande a"],
+    [/^install and register$/i, "Telechaje l epi kreye yon kont"],
+    [/^(?:install|download) and (?:play|open)$/i, "Telechaje l epi jwe"],
+    [/^open the app$/i, "Louvri app la"],
+    [/^(?:reach|complete|pass) (?:level|stage) (\d+)$/i, "Rive nivo $1"],
+    [/^(?:reach|complete) (\d+) levels$/i, "Fè $1 nivo"],
+    [/^visit (?:the )?(?:website|site)$/i, "Vizite sit la"],
+    [/^verify (?:your )?e-?mail(?: address)?$/i, "Verifye imel ou"]
   ];
   function tradui(t){
     const x = (t || "").trim().replace(/[.!]$/, "");
@@ -502,12 +517,41 @@ function demarrer(auth, db){
       bwat.querySelector("p").replaceWith(f);
     } catch(x) { bwat.querySelector("p").textContent = "Travay yo pa louvri. Eseye ankò pita."; }
   }
+  const OFFRES2 = "https://tikob-serveur.netlify.app/.netlify/functions/offerwallme-offres";
+  const san = t => String(t || "").replace(/<[^>]*>/g, " ").trim();
+  function bonAparey(devs){
+    const d = (devs || []).join(" ").toLowerCase(), ua = navigator.userAgent;
+    const ios = /ios|iphone|ipad/.test(d), and = /android/.test(d);
+    if (/iPhone|iPad/.test(ua)) return !(and && !ios);
+    if (/Android/.test(ua)) return !(ios && !and);
+    return true;
+  }
+  async function lisDe(){
+    const r = await fetch(OFFRES2, {headers:{Authorization:"Bearer " + await auth.currentUser.getIdToken()}});
+    if (!r.ok) throw new Error(r.status);
+    return (await r.json()).offers.filter(o => bonAparey(o.devices)).map(o => ({
+      me: true, id: o.id, name: san(o.name), description: san(o.description), requirements: "",
+      image: o.image, reward: o.reward, clickUrl: o.url, categories: [],
+      type: o.steps.length > 1 ? "multistep" : "single",
+      goals: o.steps.length > 1 ? o.steps.map(g => ({goalId: g.id, description: san(g.label), reward: g.reward})) : []
+    }));
+  }
+  // Nou klase travay yo dapre mo ki nan non an ak deskripsyon an
+  function kazye(o){
+    const t = [(o.categories || []).join(" "), o.name, o.description, o.requirements].join(" ").toLowerCase();
+    if (/survey|sondage/.test(t)) return "sondaj";
+    if (/\bgames?\b|\bplay\b|level|puzzle|casino|slots?\b/.test(t)) return "jwet";
+    if (/\bapps?\b|install|download|regist|sign ?up|trial/.test(t)) return "app";
+    return "lot";
+  }
   function image(parent, url){ if (https(url)) { const i = el(parent, "img"); i.alt = ""; i.src = url; } }
   async function lisTravay(){
     $("taches").innerHTML = '<div class="lis"><p class="msg">Ap chèche travay yo...</p></div>';
     const lis = $("taches").firstChild;
     try {
-      const data = await mande("");
+      const [a, b] = await Promise.allSettled([mande(""), lisDe()]);
+      const data = a.status === "fulfilled" ? a.value : {offers: [], fet: []};
+      data.offers = data.offers.concat(b.status === "fulfilled" ? b.value : []);
       const fet = data.fet || [];
       if (!data.offers.length && !fet.length) throw new Error("vid");
       lis.textContent = "";
@@ -515,37 +559,38 @@ function demarrer(auth, db){
         const k = el(lis, "details"); el(k, "summary", "📋 Sa w gentan fè (" + fet.length + ")");
         fet.forEach(c => { const r = el(k, "div", "", "etap"); el(r, "div", c.offerName); el(r, "small", (ETA[c.status] || c.status) + " · " + montan(c.currencyAmount)); });
       }
-      const sondaj = o => sevi(o) === "Sondaj";
       const max = o => Number(o.reward) || 0;
-      const ong = el(lis, "div", "", "ong");
+      const ong = el(lis, "div", "", "kaz");
       const chache = el(lis, "input"); chache.type = "search"; chache.placeholder = "Chèche yon travay";
       const triye = el(lis, "select");
       ["Rekòmande", "Pi gwo peman anvan", "Pi piti peman anvan"].forEach(x => el(triye, "option", x));
       const bwat = el(lis, "div");
       let kat = "tout";
-      const kategori = [["tout", "Tout", () => true], ["sondaj", "Sondaj", sondaj], ["app", "Jwèt ak app", o => !sondaj(o)]];
+      const kategori = [["tout", "⭐", "Tout", () => true], ["jwet", "🎮", "Jwèt", o => kazye(o) === "jwet"], ["sondaj", "📝", "Sondaj", o => kazye(o) === "sondaj"], ["app", "📱", "Teste app", o => kazye(o) === "app"], ["lot", "✨", "Lòt travay", o => kazye(o) === "lot"]];
       function montre(){
         const q = chache.value.trim().toLowerCase();
-        const chwa = data.offers.filter(kategori.find(k => k[0] === kat)[2]).filter(o => (o.name || "").toLowerCase().includes(q));
+        const chwa = data.offers.filter(kategori.find(k => k[0] === kat)[3]).filter(o => (o.name || "").toLowerCase().includes(q));
         if (triye.selectedIndex) chwa.sort((x, y) => triye.selectedIndex === 1 ? max(y) - max(x) : max(x) - max(y));
         bwat.textContent = "";
         el(bwat, "small", chwa.length + " travay");
         chwa.forEach(o => {
           const c = el(bwat, "div", "", "card of"); image(c, o.image);
-          const t = el(c, "div"); el(t, "b", o.name); el(t, "div", sevi(o));
+          const t = el(c, "div"); el(t, "b", tradui(o.name) || o.name); el(t, "div", sevi(o));
           el(t, "div", pri(o), "pri");
-          const n = pouOf(fet, o).filter(c => c.status === "credited").length;
+          const n = (o.me ? [] : pouOf(fet, o)).filter(c => c.status === "credited").length;
           if (n) el(t, "div", "✅ Ou fè " + n + " etap");
           if (DEPANS.test(o.requirements + " " + o.description)) el(t, "div", "⚠️ Ka mande depanse lajan", "alet");
           c.onclick = () => detay(o, lis);
         });
       }
-      kategori.forEach(([id, non, f]) => {
-        const b = el(ong, "button", non + " " + data.offers.filter(f).length, id === kat ? "sec on" : "sec"); b.type = "button";
+      kategori.forEach(([id, ikon, non, f]) => {
+        const b = el(ong, "button", "", id === kat ? "sec on" : "sec"); b.type = "button";
+        el(b, "span", ikon); el(b, "b", non); el(b, "small", data.offers.filter(f).length + " travay");
         b.onclick = () => { kat = id; ong.querySelectorAll("button").forEach(x => x.classList.toggle("on", x === b)); montre(); };
       });
-      const pib = el(ong, "button", "📺 Piblisite (anglè)", "sec"); pib.type = "button"; pib.onclick = murOriginal;
-      const de = el(ong, "button", "💰 Plis travay (anglè)", "sec"); de.type = "button"; de.onclick = murDe;
+      const anba = el(lis, "div", "", "ong");
+      const pib = el(anba, "button", "📺 Piblisite (anglè)", "sec"); pib.type = "button"; pib.onclick = murOriginal;
+      const de = el(anba, "button", "💰 Plis travay (anglè)", "sec"); de.type = "button"; de.onclick = murDe;
       chache.oninput = triye.onchange = montre;
       montre();
     } catch(x) { if (lis.isConnected) murOriginal(); }
@@ -558,7 +603,8 @@ function demarrer(auth, db){
     const tet = el(d, "div", "", "card of"); image(tet, o.image);
     const t = el(tet, "div"); el(t, "b", o.name); el(t, "div", pri(o), "pri");
     let goals = [], fet = [];
-    try { const r = await mande("?id=" + encodeURIComponent(o.id)); goals = r.offer.goals || []; fet = pouOf(r.fet, o); }
+    if (o.me) goals = o.goals;
+    else try { const r = await mande("?id=" + encodeURIComponent(o.id)); goals = r.offer.goals || []; fet = pouOf(r.fet, o); }
     catch(x) { el(d, "p", "Nou pa ka chaje detay yo. Eseye ankò.", "msg"); return; }
     const tout = [o.requirements, o.description, ...goals.map(g => g.description)].join(" ");
     if (DEPANS.test(tout)) el(d, "div", "⚠️ Atansyon: travay sa a ka mande w depanse vrè lajan. Li byen anvan w kòmanse.", "card alet");
